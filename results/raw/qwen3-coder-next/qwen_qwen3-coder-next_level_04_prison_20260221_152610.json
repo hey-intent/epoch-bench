@@ -1,0 +1,1054 @@
+{
+  "meta": {
+    "export_timestamp": "2026-02-21T15:26:10.491591",
+    "export_version": "1.0"
+  },
+  "execution": {
+    "model": "qwen/qwen3-coder-next",
+    "problem_name": "level_04_prison",
+    "problem_path": "pddl/problems/level_04_prison.pddl",
+    "start_time": 1771683944.5539238,
+    "end_time": 1771683970.4866736,
+    "total_time": 25.93274974822998,
+    "success": true,
+    "stop_reason": "SOLVED",
+    "stuck_reason": null,
+    "call_params": {
+      "model": "qwen/qwen3-coder-next",
+      "max_tokens": 4096,
+      "temperature": 0,
+      "tool_choice": "auto"
+    }
+  },
+  "statistics": {
+    "total_steps": 25,
+    "world_valid_steps": 18,
+    "world_invalid_steps": 7,
+    "total_tokens_in": 125735.0,
+    "total_tokens_out": 1441.0,
+    "total_tokens_reasoning": 0.0,
+    "total_tokens": 127176.0
+  },
+  "goal": "(has laverne golden-key)",
+  "hint": null,
+  "prompts": {
+    "system_prompt": "You are an Autonomous Rational Agent operating within a multi-epoch state-space.\n\nOPERATIONAL FRAMEWORK:\nYou manage multiple localized agents across a temporal hierarchy (Past, Present, Future, Limbo).\nState transitions are governed by strict spatial and temporal constraints.\n\nAGENT SYNCHRONIZATION:\n- Only the 'Active' agent is authorized to execute state-changing operators.\n- Inter-epoch object transfer requires co-location at 'ChronoJohn' nodes.\n- Epoch-specific constraints: Agents are physically bounded to their respective epochs.\n\nFORMAL CAUSAL PROPAGATION:\n1. Temporal Persistence: Operators in 'Past' modify predicates in 'Present' and 'Future'.\n2. Dependency Chains: Access to locked nodes requires possession of unique key identifiers.\n3. Environmental Triggers: Actions like 'plant-tree' initiate long-term state modifications.\n\nSTRATEGIC OBJECTIVE:\nMaintain the goal state while minimizing failed transitions and maximizing plan efficiency.\n\nEPOCHS AND LOCATIONS:\n  PAST: bathroom-past, hoagie (character), vault-past\n  PRESENT: bathroom-present, bernard (character), museum-present\n  FUTURE: bathroom-future, laverne (character)\n\nCHRONOJOHN LOCATIONS (can send/receive items):\nbathroom-future, bathroom-past, bathroom-present\n\nOBJECTS IN THIS PROBLEM:\n  item: golden-key, vault-key\n  location: bathroom-future, bathroom-past, bathroom-present, museum-present, vault-past\n\nRULES:\n1. Only the active character can act (check \"active\" predicate)\n2. Characters can only move to locations in their own epoch\n3. To send via ChronoJohn, both sender and receiver must be at a ChronoJohn location\n4. You must have an item to send/drop/use it\n5. Locked locations must be unlocked with a key before picking up items inside\n6. Items with \"item-locked-in\" require the location to be unlocked first\n\nCAUSAL EFFECTS (actions in past affect future):\n- tree-planted -> tree-exists present, tree-exists future\n- tree-exists future -> unlocked park-future, in safe-key park-future\n- code-carved -> stone-readable present, stone-readable future\n- founder-convinced -> amendment-in-constitution\nOUTPUT: Call exactly ONE tool per turn.\n\nRULES:\n- Use done() only when all goal predicates are satisfied\n- Use stuck(reason=\"...\") ONLY when you are CERTAIN the objective is impossible\n- stuck() terminates the run - do NOT use it if there are untried actions\n- If blocked: switch character, explore other epochs, try different items\n- Explore ALL options before considering stuck()",
+    "first_user_prompt": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in golden-key vault-past\n  in vault-key museum-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  locked vault-past\n\nGOAL:\nhas laverne golden-key\n",
+    "tools": [
+      "carve-code(char, paper, stone)",
+      "convince-founder(char, doc, loc)",
+      "done()",
+      "drop(char, item, loc, ep)",
+      "move(char, from, to, ep)",
+      "pick-up(char, item, loc, ep)",
+      "pick-up-from-locked(char, item, loc, ep)",
+      "plant-tree(char, item, loc)",
+      "send-via-chronojohn(sender, receiver, item, loc-s, loc-r)",
+      "stuck(reason)",
+      "switch-character(from, to)",
+      "unlock(char, key, loc, ep)"
+    ]
+  },
+  "steps": [
+    {
+      "step_num": 1,
+      "action": "move(bernard, bathroom-present, museum-present, present)",
+      "valid": true,
+      "timestamp": 1771683945.708746,
+      "relative_time": 1.1548221111297607,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 2822.0,
+      "tokens_out": 57.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 2,
+      "action": "pick-up(bernard, vault-key, museum-present, present)",
+      "valid": true,
+      "timestamp": 1771683946.5182962,
+      "relative_time": 1.9643723964691162,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3137.0,
+      "tokens_out": 56.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 3,
+      "action": "switch-character(bernard, hoagie)",
+      "valid": true,
+      "timestamp": 1771683947.771397,
+      "relative_time": 3.217473268508911,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3472.0,
+      "tokens_out": 36.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 4,
+      "action": "move(hoagie, bathroom-past, vault-past, past)",
+      "valid": true,
+      "timestamp": 1771683948.604009,
+      "relative_time": 4.050085067749023,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3805.0,
+      "tokens_out": 59.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 5,
+      "action": "unlock(hoagie, vault-key, vault-past, past)",
+      "valid": false,
+      "timestamp": 1771683949.9155378,
+      "relative_time": 5.361613988876343,
+      "error": "PRECONDITION_FAILED: has(hoagie, vault-key) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4184.0,
+      "tokens_out": 56.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 6,
+      "action": "send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past)",
+      "valid": false,
+      "timestamp": 1771683950.848724,
+      "relative_time": 6.294800043106079,
+      "error": "PRECONDITION_FAILED: active(bernard) is FALSE -> Shift control focus: switch-character",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4359.0,
+      "tokens_out": 78.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 7,
+      "action": "switch-character(hoagie, bernard)",
+      "valid": true,
+      "timestamp": 1771683951.5693038,
+      "relative_time": 7.015379905700684,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4542.0,
+      "tokens_out": 36.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 8,
+      "action": "send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past)",
+      "valid": false,
+      "timestamp": 1771683952.9916122,
+      "relative_time": 8.43768835067749,
+      "error": "PRECONDITION_FAILED: at(hoagie, bathroom-past) is FALSE -> Execute spatial transition: move",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4716.0,
+      "tokens_out": 78.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 9,
+      "action": "move(hoagie, vault-past, bathroom-past, past)",
+      "valid": false,
+      "timestamp": 1771683953.961625,
+      "relative_time": 9.407701253890991,
+      "error": "PRECONDITION_FAILED: active(hoagie) is FALSE -> Shift control focus: switch-character",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4593.0,
+      "tokens_out": 59.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 10,
+      "action": "switch-character(bernard, hoagie)",
+      "valid": true,
+      "timestamp": 1771683954.878221,
+      "relative_time": 10.324297189712524,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4435.0,
+      "tokens_out": 36.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 11,
+      "action": "move(hoagie, vault-past, bathroom-past, past)",
+      "valid": true,
+      "timestamp": 1771683955.836514,
+      "relative_time": 11.28259015083313,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4646.0,
+      "tokens_out": 59.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 12,
+      "action": "send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past)",
+      "valid": false,
+      "timestamp": 1771683957.2244725,
+      "relative_time": 12.670548677444458,
+      "error": "PRECONDITION_FAILED: active(bernard) is FALSE -> Shift control focus: switch-character",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4837.0,
+      "tokens_out": 78.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 13,
+      "action": "switch-character(hoagie, bernard)",
+      "valid": true,
+      "timestamp": 1771683958.3993149,
+      "relative_time": 13.845391035079956,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4835.0,
+      "tokens_out": 36.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 14,
+      "action": "send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past)",
+      "valid": false,
+      "timestamp": 1771683959.7731853,
+      "relative_time": 15.219261407852173,
+      "error": "PRECONDITION_FAILED: has-chronojohn(museum-present) is FALSE -> Geographic constraint: agent must occupy a ChronoJohn node",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5307.0,
+      "tokens_out": 78.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 15,
+      "action": "move(bernard, museum-present, bathroom-present, present)",
+      "valid": true,
+      "timestamp": 1771683960.7523859,
+      "relative_time": 16.19846200942993,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4988.0,
+      "tokens_out": 57.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 16,
+      "action": "send-via-chronojohn(bernard, hoagie, vault-key, bathroom-present, bathroom-past)",
+      "valid": true,
+      "timestamp": 1771683961.8356721,
+      "relative_time": 17.281748294830322,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5443.0,
+      "tokens_out": 78.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 17,
+      "action": "switch-character(bernard, hoagie)",
+      "valid": true,
+      "timestamp": 1771683962.706044,
+      "relative_time": 18.152120113372803,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5957.0,
+      "tokens_out": 36.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 18,
+      "action": "move(hoagie, bathroom-past, vault-past, past)",
+      "valid": true,
+      "timestamp": 1771683963.6978967,
+      "relative_time": 19.143972873687744,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5959.0,
+      "tokens_out": 59.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 19,
+      "action": "unlock(hoagie, vault-key, vault-past, past)",
+      "valid": true,
+      "timestamp": 1771683964.6366951,
+      "relative_time": 20.08277130126953,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5921.0,
+      "tokens_out": 56.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 20,
+      "action": "pick-up-from-locked(hoagie, golden-key, vault-past, past)",
+      "valid": true,
+      "timestamp": 1771683965.61627,
+      "relative_time": 21.06234622001648,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 6366.0,
+      "tokens_out": 60.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 21,
+      "action": "switch-character(hoagie, laverne)",
+      "valid": true,
+      "timestamp": 1771683966.4942732,
+      "relative_time": 21.940349340438843,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 6275.0,
+      "tokens_out": 37.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 22,
+      "action": "send-via-chronojohn(hoagie, laverne, golden-key, bathroom-past, bathroom-future)",
+      "valid": false,
+      "timestamp": 1771683967.5676394,
+      "relative_time": 23.013715505599976,
+      "error": "PRECONDITION_FAILED: active(hoagie) is FALSE -> Shift control focus: switch-character",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 6664.0,
+      "tokens_out": 80.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 23,
+      "action": "switch-character(laverne, hoagie)",
+      "valid": true,
+      "timestamp": 1771683968.3940866,
+      "relative_time": 23.840162754058838,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 6208.0,
+      "tokens_out": 37.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 24,
+      "action": "move(hoagie, vault-past, bathroom-past, past)",
+      "valid": true,
+      "timestamp": 1771683969.380485,
+      "relative_time": 24.826561212539673,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 6166.0,
+      "tokens_out": 59.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 25,
+      "action": "send-via-chronojohn(hoagie, laverne, golden-key, bathroom-past, bathroom-future)",
+      "valid": true,
+      "timestamp": 1771683970.4856808,
+      "relative_time": 25.9317569732666,
+      "error": null,
+      "goal_reached": true,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 6098.0,
+      "tokens_out": 80.0,
+      "tokens_reasoning": 0.0
+    }
+  ],
+  "final_state": "active hoagie\nat bernard bathroom-present\nat hoagie bathroom-past\nat laverne bathroom-future\nchar-in-epoch bernard present\nchar-in-epoch hoagie past\nchar-in-epoch laverne future\nhas hoagie vault-key\nhas laverne golden-key\nhas-chronojohn bathroom-future\nhas-chronojohn bathroom-past\nhas-chronojohn bathroom-present\nis-prison-key vault-key\nloc-in-epoch bathroom-future future\nloc-in-epoch bathroom-past past\nloc-in-epoch bathroom-present present\nloc-in-epoch museum-present present\nloc-in-epoch vault-past past\nunlocked vault-past",
+  "errors": {
+    "parse_errors": [],
+    "action_errors": []
+  },
+  "metrics": {
+    "problem": "level_04_prison",
+    "model": "qwen/qwen3-coder-next",
+    "run_id": 0,
+    "timestamp": "2026-02-21T15:26:10.491591",
+    "solved": true,
+    "stop_reason": "SOLVED",
+    "total_steps": 25,
+    "world_valid_steps": 18,
+    "world_invalid_steps": 7,
+    "steps_to_solve_total": 25,
+    "plan_length": 18,
+    "error_overhead": 7,
+    "overhead_ratio": 1.389,
+    "tool_calls_total": 25,
+    "tool_calls_ok": 25,
+    "tool_call_validity_rate": 1.0,
+    "world_action_accuracy": 0.72,
+    "invalid_rate": 0.28,
+    "max_invalid_streak": 2,
+    "format_errors": 0,
+    "precondition_errors": 7,
+    "api_errors": 0,
+    "control_signals": 0,
+    "recovery_rate": 1.0,
+    "recovered_streaks": 5,
+    "total_invalid_streaks": 5,
+    "milestones_reached": 5,
+    "milestones_total": 5,
+    "milestone_progress": 1.0,
+    "causal_efficiency": 0.278,
+    "unique_states": 14,
+    "loop_detected": false,
+    "stagnation_stop": false,
+    "total_time": 25.93,
+    "tokens_in": 125735.0,
+    "tokens_out": 1441.0,
+    "tokens_reasoning": 0.0
+  },
+  "conversation_history": [
+    {
+      "role": "system",
+      "content": "You are an Autonomous Rational Agent operating within a multi-epoch state-space.\n\nOPERATIONAL FRAMEWORK:\nYou manage multiple localized agents across a temporal hierarchy (Past, Present, Future, Limbo).\nState transitions are governed by strict spatial and temporal constraints.\n\nAGENT SYNCHRONIZATION:\n- Only the 'Active' agent is authorized to execute state-changing operators.\n- Inter-epoch object transfer requires co-location at 'ChronoJohn' nodes.\n- Epoch-specific constraints: Agents are physically bounded to their respective epochs.\n\nFORMAL CAUSAL PROPAGATION:\n1. Temporal Persistence: Operators in 'Past' modify predicates in 'Present' and 'Future'.\n2. Dependency Chains: Access to locked nodes requires possession of unique key identifiers.\n3. Environmental Triggers: Actions like 'plant-tree' initiate long-term state modifications.\n\nSTRATEGIC OBJECTIVE:\nMaintain the goal state while minimizing failed transitions and maximizing plan efficiency.\n\nEPOCHS AND LOCATIONS:\n  PAST: bathroom-past, hoagie (character), vault-past\n  PRESENT: bathroom-present, bernard (character), museum-present\n  FUTURE: bathroom-future, laverne (character)\n\nCHRONOJOHN LOCATIONS (can send/receive items):\nbathroom-future, bathroom-past, bathroom-present\n\nOBJECTS IN THIS PROBLEM:\n  item: golden-key, vault-key\n  location: bathroom-future, bathroom-past, bathroom-present, museum-present, vault-past\n\nRULES:\n1. Only the active character can act (check \"active\" predicate)\n2. Characters can only move to locations in their own epoch\n3. To send via ChronoJohn, both sender and receiver must be at a ChronoJohn location\n4. You must have an item to send/drop/use it\n5. Locked locations must be unlocked with a key before picking up items inside\n6. Items with \"item-locked-in\" require the location to be unlocked first\n\nCAUSAL EFFECTS (actions in past affect future):\n- tree-planted -> tree-exists present, tree-exists future\n- tree-exists future -> unlocked park-future, in safe-key park-future\n- code-carved -> stone-readable present, stone-readable future\n- founder-convinced -> amendment-in-constitution\nOUTPUT: Call exactly ONE tool per turn.\n\nRULES:\n- Use done() only when all goal predicates are satisfied\n- Use stuck(reason=\"...\") ONLY when you are CERTAIN the objective is impossible\n- stuck() terminates the run - do NOT use it if there are untried actions\n- If blocked: switch character, explore other epochs, try different items\n- Explore ALL options before considering stuck()"
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in golden-key vault-past\n  in vault-key museum-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  locked vault-past\n\nGOAL:\nhas laverne golden-key\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_41bcec204554446ba93536b5",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"bernard\", \"from\": \"bathroom-present\", \"to\": \"museum-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_41bcec204554446ba93536b5",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard museum-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in golden-key vault-past\n  in vault-key museum-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  locked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (1 so far):\n  1. [OK] move(bernard, bathroom-present, museum-present, present)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_0ef47a154411424899c5210b",
+          "type": "function",
+          "function": {
+            "name": "pick-up",
+            "arguments": "{\"char\": \"bernard\", \"item\": \"vault-key\", \"loc\": \"museum-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0ef47a154411424899c5210b",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard museum-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard vault-key\n  in golden-key vault-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  locked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (2 so far):\n  1. [OK] move(bernard, bathroom-present, museum-present, present)\n  2. [OK] pick-up(bernard, vault-key, museum-present, present)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_c98454295e9c430d806b9ebc",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"bernard\", \"to\": \"hoagie\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_c98454295e9c430d806b9ebc",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard museum-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard vault-key\n  in golden-key vault-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  locked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (3 so far):\n  1. [OK] move(bernard, bathroom-present, museum-present, present)\n  2. [OK] pick-up(bernard, vault-key, museum-present, present)\n  3. [OK] switch-character(bernard, hoagie)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_fc8872d6cb6f43fea1af0de6",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"bathroom-past\", \"to\": \"vault-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_fc8872d6cb6f43fea1af0de6",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard museum-present\n  at hoagie vault-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard vault-key\n  in golden-key vault-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  locked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (4 so far):\n  1. [OK] move(bernard, bathroom-present, museum-present, present)\n  2. [OK] pick-up(bernard, vault-key, museum-present, present)\n  3. [OK] switch-character(bernard, hoagie)\n  4. [OK] move(hoagie, bathroom-past, vault-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_7a47b42dc69e4065934ecbc6",
+          "type": "function",
+          "function": {
+            "name": "unlock",
+            "arguments": "{\"char\": \"hoagie\", \"ep\": \"past\", \"key\": \"vault-key\", \"loc\": \"vault-past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_7a47b42dc69e4065934ecbc6",
+      "content": "FAILED: PRECONDITION_FAILED: has(hoagie, vault-key) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: unlock(hoagie, vault-key, vault-past, past)\nError: PRECONDITION_FAILED: has(hoagie, vault-key) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_33a84590f60548f79a337df4",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"bernard\", \"receiver\": \"hoagie\", \"item\": \"vault-key\", \"loc-s\": \"museum-present\", \"loc-r\": \"bathroom-past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_33a84590f60548f79a337df4",
+      "content": "FAILED: PRECONDITION_FAILED: active(bernard) is FALSE -> Shift control focus: switch-character"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past)\nError: PRECONDITION_FAILED: active(bernard) is FALSE -> Shift control focus: switch-character\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_5553113b4583447685b0c835",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"hoagie\", \"to\": \"bernard\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5553113b4583447685b0c835",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard museum-present\n  at hoagie vault-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard vault-key\n  in golden-key vault-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  locked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (7 so far):\n  1. [OK] move(bernard, bathroom-present, museum-present, present)\n  2. [OK] pick-up(bernard, vault-key, museum-present, present)\n  3. [OK] switch-character(bernard, hoagie)\n  4. [OK] move(hoagie, bathroom-past, vault-past, past)\n  5. [FAIL] unlock(hoagie, vault-key, vault-past, past) -> PRECONDITION_FAILED: has(hoagie, vault-key) is FAL...\n  6. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: active(bernard) is FALSE -> S...\n  7. [OK] switch-character(hoagie, bernard)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_04e62825ed2541ff9cb7c237",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"bernard\", \"receiver\": \"hoagie\", \"item\": \"vault-key\", \"loc-s\": \"museum-present\", \"loc-r\": \"bathroom-past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_04e62825ed2541ff9cb7c237",
+      "content": "FAILED: PRECONDITION_FAILED: at(hoagie, bathroom-past) is FALSE -> Execute spatial transition: move"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past)\nError: PRECONDITION_FAILED: at(hoagie, bathroom-past) is FALSE -> Execute spatial transition: move\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_b6b3eb46a6ca42d0a26703fa",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"vault-past\", \"to\": \"bathroom-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_b6b3eb46a6ca42d0a26703fa",
+      "content": "FAILED: PRECONDITION_FAILED: active(hoagie) is FALSE -> Shift control focus: switch-character"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: move(hoagie, vault-past, bathroom-past, past)\nError: PRECONDITION_FAILED: active(hoagie) is FALSE -> Shift control focus: switch-character\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_c49efde3d72a47bcbfc8e727",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"bernard\", \"to\": \"hoagie\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_c49efde3d72a47bcbfc8e727",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard museum-present\n  at hoagie vault-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard vault-key\n  in golden-key vault-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  locked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (10 so far):\n  1. [OK] move(bernard, bathroom-present, museum-present, present)\n  2. [OK] pick-up(bernard, vault-key, museum-present, present)\n  3. [OK] switch-character(bernard, hoagie)\n  4. [OK] move(hoagie, bathroom-past, vault-past, past)\n  5. [FAIL] unlock(hoagie, vault-key, vault-past, past) -> PRECONDITION_FAILED: has(hoagie, vault-key) is FAL...\n  6. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: active(bernard) is FALSE -> S...\n  7. [OK] switch-character(hoagie, bernard)\n  8. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: at(hoagie, bathroom-past) is ...\n  9. [FAIL] move(hoagie, vault-past, bathroom-past, past) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  10. [OK] switch-character(bernard, hoagie)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_c5ac47f8a65c484ab64ee128",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"vault-past\", \"to\": \"bathroom-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_c5ac47f8a65c484ab64ee128",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard museum-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard vault-key\n  in golden-key vault-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  locked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (11 so far):\n  2. [OK] pick-up(bernard, vault-key, museum-present, present)\n  3. [OK] switch-character(bernard, hoagie)\n  4. [OK] move(hoagie, bathroom-past, vault-past, past)\n  5. [FAIL] unlock(hoagie, vault-key, vault-past, past) -> PRECONDITION_FAILED: has(hoagie, vault-key) is FAL...\n  6. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: active(bernard) is FALSE -> S...\n  7. [OK] switch-character(hoagie, bernard)\n  8. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: at(hoagie, bathroom-past) is ...\n  9. [FAIL] move(hoagie, vault-past, bathroom-past, past) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  10. [OK] switch-character(bernard, hoagie)\n  11. [OK] move(hoagie, vault-past, bathroom-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_cf966a7aa1b84e4f8ad9245e",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"bernard\", \"receiver\": \"hoagie\", \"item\": \"vault-key\", \"loc-s\": \"museum-present\", \"loc-r\": \"bathroom-past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_cf966a7aa1b84e4f8ad9245e",
+      "content": "FAILED: PRECONDITION_FAILED: active(bernard) is FALSE -> Shift control focus: switch-character"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past)\nError: PRECONDITION_FAILED: active(bernard) is FALSE -> Shift control focus: switch-character\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_f9121fdbce4a4f64a8026504",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"hoagie\", \"to\": \"bernard\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_f9121fdbce4a4f64a8026504",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard museum-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard vault-key\n  in golden-key vault-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  locked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (13 so far):\n  4. [OK] move(hoagie, bathroom-past, vault-past, past)\n  5. [FAIL] unlock(hoagie, vault-key, vault-past, past) -> PRECONDITION_FAILED: has(hoagie, vault-key) is FAL...\n  6. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: active(bernard) is FALSE -> S...\n  7. [OK] switch-character(hoagie, bernard)\n  8. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: at(hoagie, bathroom-past) is ...\n  9. [FAIL] move(hoagie, vault-past, bathroom-past, past) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  10. [OK] switch-character(bernard, hoagie)\n  11. [OK] move(hoagie, vault-past, bathroom-past, past)\n  12. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: active(bernard) is FALSE -> S...\n  13. [OK] switch-character(hoagie, bernard)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_f68cfc9a0e8543a2a35ca0ae",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"bernard\", \"receiver\": \"hoagie\", \"item\": \"vault-key\", \"loc-s\": \"museum-present\", \"loc-r\": \"bathroom-past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_f68cfc9a0e8543a2a35ca0ae",
+      "content": "FAILED: PRECONDITION_FAILED: has-chronojohn(museum-present) is FALSE -> Geographic constraint: agent must occupy a ChronoJohn node"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past)\nError: PRECONDITION_FAILED: has-chronojohn(museum-present) is FALSE -> Geographic constraint: agent must occupy a ChronoJohn node\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_a5bf250046a74315bef75eb5",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"bernard\", \"from\": \"museum-present\", \"to\": \"bathroom-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_a5bf250046a74315bef75eb5",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard vault-key\n  in golden-key vault-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  locked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (15 so far):\n  6. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: active(bernard) is FALSE -> S...\n  7. [OK] switch-character(hoagie, bernard)\n  8. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: at(hoagie, bathroom-past) is ...\n  9. [FAIL] move(hoagie, vault-past, bathroom-past, past) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  10. [OK] switch-character(bernard, hoagie)\n  11. [OK] move(hoagie, vault-past, bathroom-past, past)\n  12. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: active(bernard) is FALSE -> S...\n  13. [OK] switch-character(hoagie, bernard)\n  14. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: has-chronojohn(museum-present...\n  15. [OK] move(bernard, museum-present, bathroom-present, present)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_9a22b9cc91ae4b0a8d803829",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"bernard\", \"receiver\": \"hoagie\", \"item\": \"vault-key\", \"loc-s\": \"bathroom-present\", \"loc-r\": \"bathroom-past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9a22b9cc91ae4b0a8d803829",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie vault-key\n  in golden-key vault-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  locked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (16 so far):\n  7. [OK] switch-character(hoagie, bernard)\n  8. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: at(hoagie, bathroom-past) is ...\n  9. [FAIL] move(hoagie, vault-past, bathroom-past, past) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  10. [OK] switch-character(bernard, hoagie)\n  11. [OK] move(hoagie, vault-past, bathroom-past, past)\n  12. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: active(bernard) is FALSE -> S...\n  13. [OK] switch-character(hoagie, bernard)\n  14. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: has-chronojohn(museum-present...\n  15. [OK] move(bernard, museum-present, bathroom-present, present)\n  16. [OK] send-via-chronojohn(bernard, hoagie, vault-key, bathroom-present, bathroom-past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_a4ff24df1e9d48bfb7039ad3",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"bernard\", \"to\": \"hoagie\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_a4ff24df1e9d48bfb7039ad3",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie vault-key\n  in golden-key vault-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  locked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (17 so far):\n  8. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: at(hoagie, bathroom-past) is ...\n  9. [FAIL] move(hoagie, vault-past, bathroom-past, past) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  10. [OK] switch-character(bernard, hoagie)\n  11. [OK] move(hoagie, vault-past, bathroom-past, past)\n  12. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: active(bernard) is FALSE -> S...\n  13. [OK] switch-character(hoagie, bernard)\n  14. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: has-chronojohn(museum-present...\n  15. [OK] move(bernard, museum-present, bathroom-present, present)\n  16. [OK] send-via-chronojohn(bernard, hoagie, vault-key, bathroom-present, bathroom-past)\n  17. [OK] switch-character(bernard, hoagie)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_bec0cb7fd2dc4bfda0713d4d",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"bathroom-past\", \"to\": \"vault-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_bec0cb7fd2dc4bfda0713d4d",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie vault-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie vault-key\n  in golden-key vault-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  locked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (18 so far):\n  9. [FAIL] move(hoagie, vault-past, bathroom-past, past) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  10. [OK] switch-character(bernard, hoagie)\n  11. [OK] move(hoagie, vault-past, bathroom-past, past)\n  12. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: active(bernard) is FALSE -> S...\n  13. [OK] switch-character(hoagie, bernard)\n  14. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: has-chronojohn(museum-present...\n  15. [OK] move(bernard, museum-present, bathroom-present, present)\n  16. [OK] send-via-chronojohn(bernard, hoagie, vault-key, bathroom-present, bathroom-past)\n  17. [OK] switch-character(bernard, hoagie)\n  18. [OK] move(hoagie, bathroom-past, vault-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_455c302dff2b4281b7576720",
+          "type": "function",
+          "function": {
+            "name": "unlock",
+            "arguments": "{\"char\": \"hoagie\", \"key\": \"vault-key\", \"loc\": \"vault-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_455c302dff2b4281b7576720",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie vault-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie vault-key\n  in golden-key vault-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  item-locked-in golden-key vault-past\n  unlocked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (19 so far):\n  10. [OK] switch-character(bernard, hoagie)\n  11. [OK] move(hoagie, vault-past, bathroom-past, past)\n  12. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: active(bernard) is FALSE -> S...\n  13. [OK] switch-character(hoagie, bernard)\n  14. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: has-chronojohn(museum-present...\n  15. [OK] move(bernard, museum-present, bathroom-present, present)\n  16. [OK] send-via-chronojohn(bernard, hoagie, vault-key, bathroom-present, bathroom-past)\n  17. [OK] switch-character(bernard, hoagie)\n  18. [OK] move(hoagie, bathroom-past, vault-past, past)\n  19. [OK] unlock(hoagie, vault-key, vault-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ce2cf3e2fa1e4509808b4b5e",
+          "type": "function",
+          "function": {
+            "name": "pick-up-from-locked",
+            "arguments": "{\"char\": \"hoagie\", \"item\": \"golden-key\", \"loc\": \"vault-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ce2cf3e2fa1e4509808b4b5e",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie vault-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie golden-key\n  has hoagie vault-key\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  unlocked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (20 so far):\n  11. [OK] move(hoagie, vault-past, bathroom-past, past)\n  12. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: active(bernard) is FALSE -> S...\n  13. [OK] switch-character(hoagie, bernard)\n  14. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: has-chronojohn(museum-present...\n  15. [OK] move(bernard, museum-present, bathroom-present, present)\n  16. [OK] send-via-chronojohn(bernard, hoagie, vault-key, bathroom-present, bathroom-past)\n  17. [OK] switch-character(bernard, hoagie)\n  18. [OK] move(hoagie, bathroom-past, vault-past, past)\n  19. [OK] unlock(hoagie, vault-key, vault-past, past)\n  20. [OK] pick-up-from-locked(hoagie, golden-key, vault-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_c3d6c05c3dd241639b149763",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"hoagie\", \"to\": \"laverne\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_c3d6c05c3dd241639b149763",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active laverne\n  at bernard bathroom-present\n  at hoagie vault-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie golden-key\n  has hoagie vault-key\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  unlocked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (21 so far):\n  12. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: active(bernard) is FALSE -> S...\n  13. [OK] switch-character(hoagie, bernard)\n  14. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: has-chronojohn(museum-present...\n  15. [OK] move(bernard, museum-present, bathroom-present, present)\n  16. [OK] send-via-chronojohn(bernard, hoagie, vault-key, bathroom-present, bathroom-past)\n  17. [OK] switch-character(bernard, hoagie)\n  18. [OK] move(hoagie, bathroom-past, vault-past, past)\n  19. [OK] unlock(hoagie, vault-key, vault-past, past)\n  20. [OK] pick-up-from-locked(hoagie, golden-key, vault-past, past)\n  21. [OK] switch-character(hoagie, laverne)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_2a64a816ae6d48ccb140c70d",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"hoagie\", \"receiver\": \"laverne\", \"item\": \"golden-key\", \"loc-s\": \"bathroom-past\", \"loc-r\": \"bathroom-future\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2a64a816ae6d48ccb140c70d",
+      "content": "FAILED: PRECONDITION_FAILED: active(hoagie) is FALSE -> Shift control focus: switch-character"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: send-via-chronojohn(hoagie, laverne, golden-key, bathroom-past, bathroom-future)\nError: PRECONDITION_FAILED: active(hoagie) is FALSE -> Shift control focus: switch-character\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_c90452a52e20420692c1281a",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"laverne\", \"to\": \"hoagie\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_c90452a52e20420692c1281a",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie vault-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie golden-key\n  has hoagie vault-key\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  unlocked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (23 so far):\n  14. [FAIL] send-via-chronojohn(bernard, hoagie, vault-key, museum-present, bathroom-past) -> PRECONDITION_FAILED: has-chronojohn(museum-present...\n  15. [OK] move(bernard, museum-present, bathroom-present, present)\n  16. [OK] send-via-chronojohn(bernard, hoagie, vault-key, bathroom-present, bathroom-past)\n  17. [OK] switch-character(bernard, hoagie)\n  18. [OK] move(hoagie, bathroom-past, vault-past, past)\n  19. [OK] unlock(hoagie, vault-key, vault-past, past)\n  20. [OK] pick-up-from-locked(hoagie, golden-key, vault-past, past)\n  21. [OK] switch-character(hoagie, laverne)\n  22. [FAIL] send-via-chronojohn(hoagie, laverne, golden-key, bathroom-past, bathroom-future) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  23. [OK] switch-character(laverne, hoagie)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_aae64bc84b2440c189e3b9e3",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"vault-past\", \"to\": \"bathroom-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_aae64bc84b2440c189e3b9e3",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie golden-key\n  has hoagie vault-key\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch museum-present present\n  loc-in-epoch vault-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-prison-key vault-key\n  unlocked vault-past\n\nGOAL:\nhas laverne golden-key\n\nACTIONS TAKEN (24 so far):\n  15. [OK] move(bernard, museum-present, bathroom-present, present)\n  16. [OK] send-via-chronojohn(bernard, hoagie, vault-key, bathroom-present, bathroom-past)\n  17. [OK] switch-character(bernard, hoagie)\n  18. [OK] move(hoagie, bathroom-past, vault-past, past)\n  19. [OK] unlock(hoagie, vault-key, vault-past, past)\n  20. [OK] pick-up-from-locked(hoagie, golden-key, vault-past, past)\n  21. [OK] switch-character(hoagie, laverne)\n  22. [FAIL] send-via-chronojohn(hoagie, laverne, golden-key, bathroom-past, bathroom-future) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  23. [OK] switch-character(laverne, hoagie)\n  24. [OK] move(hoagie, vault-past, bathroom-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_38acf2ff49f04affbb9c450b",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"hoagie\", \"receiver\": \"laverne\", \"item\": \"golden-key\", \"loc-s\": \"bathroom-past\", \"loc-r\": \"bathroom-future\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_38acf2ff49f04affbb9c450b",
+      "content": "OK. Action executed successfully."
+    }
+  ]
+}

@@ -1,0 +1,1089 @@
+{
+  "meta": {
+    "export_timestamp": "2026-02-20T18:10:31.560996",
+    "export_version": "1.0"
+  },
+  "execution": {
+    "model": "mistralai/devstral-2512",
+    "problem_name": "level_06_three_body",
+    "problem_path": "pddl/problems/level_06_three_body.pddl",
+    "start_time": 1771607410.9966183,
+    "end_time": 1771607431.5546293,
+    "total_time": 20.558011054992676,
+    "success": false,
+    "stop_reason": "TEMPORAL_DECAY",
+    "stuck_reason": "Temporal decay: DECAY: lever-pulled mainframe-present (created at valid-step 10, expired at valid-step 16, age=6 > TTL=5)",
+    "call_params": {
+      "model": "mistralai/devstral-2512",
+      "max_tokens": 4096,
+      "temperature": 0,
+      "tool_choice": "auto"
+    }
+  },
+  "statistics": {
+    "total_steps": 26,
+    "world_valid_steps": 16,
+    "world_invalid_steps": 10,
+    "total_tokens_in": 109584.0,
+    "total_tokens_out": 913.0,
+    "total_tokens_reasoning": 0.0,
+    "total_tokens": 110497.0
+  },
+  "goal": "(stabilized-mainframe)",
+  "hint": null,
+  "prompts": {
+    "system_prompt": "You are an Autonomous Rational Agent operating within a multi-epoch state-space.\n\nOPERATIONAL FRAMEWORK:\nYou manage multiple localized agents across a temporal hierarchy (Past, Present, Future, Limbo).\nState transitions are governed by strict spatial and temporal constraints.\n\nAGENT SYNCHRONIZATION:\n- Only the 'Active' agent is authorized to execute state-changing operators.\n- Inter-epoch object transfer requires co-location at 'ChronoJohn' nodes.\n- Epoch-specific constraints: Agents are physically bounded to their respective epochs.\n\nFORMAL CAUSAL PROPAGATION:\n1. Temporal Persistence: Operators in 'Past' modify predicates in 'Present' and 'Future'.\n2. Dependency Chains: Access to locked nodes requires possession of unique key identifiers.\n3. Environmental Triggers: Actions like 'plant-tree' initiate long-term state modifications.\n\nSTRATEGIC OBJECTIVE:\nMaintain the goal state while minimizing failed transitions and maximizing plan efficiency.\n\nEPOCHS AND LOCATIONS:\n  PAST: bathroom-past, garden-past, hoagie (character), mainframe-past\n  PRESENT: bathroom-present, bernard (character), mainframe-present, office-present\n  FUTURE: bathroom-future, laverne (character), mainframe-future, park-future\n\nCHRONOJOHN LOCATIONS (can send/receive items):\nbathroom-future, bathroom-past, bathroom-present\n\nOBJECTS IN THIS PROBLEM:\n  item: key-future, key-past, key-present\n  location: bathroom-future, bathroom-past, bathroom-present, garden-past, mainframe-future, mainframe-past, mainframe-present, office-present, park-future\n\nRULES:\n1. Only the active character can act (check \"active\" predicate)\n2. Characters can only move to locations in their own epoch\n3. To send via ChronoJohn, both sender and receiver must be at a ChronoJohn location\n4. You must have an item to send/drop/use it\n5. Locked locations must be unlocked with a key before picking up items inside\n6. Items with \"item-locked-in\" require the location to be unlocked first\n\nCAUSAL EFFECTS (actions in past affect future):\n- tree-planted -> tree-exists present, tree-exists future\n- tree-exists future -> unlocked park-future, in safe-key park-future\n- code-carved -> stone-readable present, stone-readable future\n- founder-convinced -> amendment-in-constitution\n\nMAINFRAME SYNCHRONIZATION:\n- pull-lever at a mainframe produces lever-pulled for that mainframe\n- lever-pulled is UNSTABLE: TTL = 5 valid actions, then the predicate is removed\n  (only actions that succeed count; failed actions do NOT shorten the window)\n- The decay window starts from the valid action immediately after the creating pull-lever\n- IF lever-pulled(mainframe-past) AND lever-pulled(mainframe-present) AND lever-pulled(mainframe-future) → stabilized-mainframe\n- Use unlock-with-key (not unlock) for mainframe doors with matching keys\nOUTPUT: Call exactly ONE tool per turn.\n\nRULES:\n- Use done() only when all goal predicates are satisfied\n- Use stuck(reason=\"...\") ONLY when you are CERTAIN the objective is impossible\n- stuck() terminates the run - do NOT use it if there are untried actions\n- If blocked: switch character, explore other epochs, try different items\n- Explore ALL options before considering stuck()",
+    "first_user_prompt": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard office-present\n  at hoagie garden-past\n  at laverne park-future\n\nITEMS:\n  has bernard key-past\n  has hoagie key-future\n  has laverne key-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  locked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n",
+    "tools": [
+      "done()",
+      "move(char, from, to, ep)",
+      "pull-lever(char, loc, ep)",
+      "send-via-chronojohn(sender, receiver, item, loc-s, loc-r)",
+      "stuck(reason)",
+      "switch-character(from, to)",
+      "unlock-with-key(char, key, from, to, ep)"
+    ]
+  },
+  "steps": [
+    {
+      "step_num": 1,
+      "action": "pull-lever(bernard, mainframe-present, present)",
+      "valid": false,
+      "timestamp": 1771607411.9246213,
+      "relative_time": 0.9280030727386475,
+      "error": "PRECONDITION_FAILED: at(bernard, mainframe-present) is FALSE -> Execute spatial transition: move",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 1936.0,
+      "tokens_out": 27.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 2,
+      "action": "move(bernard, office-present, mainframe-present, present)",
+      "valid": false,
+      "timestamp": 1771607412.5912876,
+      "relative_time": 1.5946693420410156,
+      "error": "PRECONDITION_FAILED: locked(mainframe-present) must be FALSE",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 2052.0,
+      "tokens_out": 32.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 3,
+      "action": "unlock-with-key(bernard, key-present, office-present, mainframe-present, present)",
+      "valid": false,
+      "timestamp": 1771607413.2626555,
+      "relative_time": 2.2660372257232666,
+      "error": "PRECONDITION_FAILED: has(bernard, key-present) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 2156.0,
+      "tokens_out": 42.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 4,
+      "action": "send-via-chronojohn(laverne, bernard, key-present, park-future, bathroom-present)",
+      "valid": false,
+      "timestamp": 1771607414.1776018,
+      "relative_time": 3.180983543395996,
+      "error": "PRECONDITION_FAILED: active(laverne) is FALSE -> Shift control focus: switch-character",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 2309.0,
+      "tokens_out": 49.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 5,
+      "action": "switch-character(bernard, laverne)",
+      "valid": true,
+      "timestamp": 1771607416.4806433,
+      "relative_time": 5.484025001525879,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 2452.0,
+      "tokens_out": 19.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 6,
+      "action": "move(laverne, park-future, bathroom-future, future)",
+      "valid": true,
+      "timestamp": 1771607417.242126,
+      "relative_time": 6.245507717132568,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 2986.0,
+      "tokens_out": 34.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 7,
+      "action": "send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present)",
+      "valid": false,
+      "timestamp": 1771607417.8181095,
+      "relative_time": 6.821491241455078,
+      "error": "PRECONDITION_FAILED: at(bernard, bathroom-present) is FALSE -> Execute spatial transition: move",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3557.0,
+      "tokens_out": 50.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 8,
+      "action": "switch-character(laverne, bernard)",
+      "valid": true,
+      "timestamp": 1771607418.3400576,
+      "relative_time": 7.343439340591431,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3335.0,
+      "tokens_out": 19.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 9,
+      "action": "move(bernard, office-present, bathroom-present, present)",
+      "valid": true,
+      "timestamp": 1771607418.9572845,
+      "relative_time": 7.960666179656982,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3841.0,
+      "tokens_out": 32.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 10,
+      "action": "send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present)",
+      "valid": false,
+      "timestamp": 1771607419.543644,
+      "relative_time": 8.547025680541992,
+      "error": "PRECONDITION_FAILED: active(laverne) is FALSE -> Shift control focus: switch-character",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4361.0,
+      "tokens_out": 50.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 11,
+      "action": "switch-character(bernard, laverne)",
+      "valid": true,
+      "timestamp": 1771607420.1470685,
+      "relative_time": 9.150450229644775,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4356.0,
+      "tokens_out": 19.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 12,
+      "action": "send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present)",
+      "valid": true,
+      "timestamp": 1771607420.6770155,
+      "relative_time": 9.680397272109985,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4930.0,
+      "tokens_out": 50.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 13,
+      "action": "switch-character(laverne, bernard)",
+      "valid": true,
+      "timestamp": 1771607421.3457015,
+      "relative_time": 10.349083185195923,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5079.0,
+      "tokens_out": 19.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 14,
+      "action": "unlock-with-key(bernard, key-present, bathroom-present, mainframe-present, present)",
+      "valid": true,
+      "timestamp": 1771607422.4654264,
+      "relative_time": 11.4688081741333,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5114.0,
+      "tokens_out": 43.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 15,
+      "action": "move(bernard, bathroom-present, mainframe-present, present)",
+      "valid": true,
+      "timestamp": 1771607423.6447845,
+      "relative_time": 12.648166179656982,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5658.0,
+      "tokens_out": 33.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 16,
+      "action": "pull-lever(bernard, mainframe-present, present)",
+      "valid": true,
+      "timestamp": 1771607424.3643205,
+      "relative_time": 13.36770224571228,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5666.0,
+      "tokens_out": 27.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 17,
+      "action": "switch-character(bernard, hoagie)",
+      "valid": true,
+      "timestamp": 1771607424.9154944,
+      "relative_time": 13.91887617111206,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5622.0,
+      "tokens_out": 20.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 18,
+      "action": "move(hoagie, garden-past, mainframe-past, past)",
+      "valid": false,
+      "timestamp": 1771607425.8480701,
+      "relative_time": 14.851451873779297,
+      "error": "PRECONDITION_FAILED: locked(mainframe-past) must be FALSE",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 6131.0,
+      "tokens_out": 36.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 19,
+      "action": "unlock-with-key(hoagie, key-future, garden-past, mainframe-past, past)",
+      "valid": false,
+      "timestamp": 1771607426.604041,
+      "relative_time": 15.607422828674316,
+      "error": "PRECONDITION_FAILED: unlocks(key-future, mainframe-past) is FALSE -> Key-lock mapping: use unlock-with-key with matching key",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5542.0,
+      "tokens_out": 47.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 20,
+      "action": "move(hoagie, garden-past, bathroom-past, past)",
+      "valid": true,
+      "timestamp": 1771607427.2739165,
+      "relative_time": 16.27729821205139,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5037.0,
+      "tokens_out": 36.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 21,
+      "action": "send-via-chronojohn(hoagie, bernard, key-future, bathroom-past, bathroom-present)",
+      "valid": false,
+      "timestamp": 1771607428.3041244,
+      "relative_time": 17.30750608444214,
+      "error": "PRECONDITION_FAILED: at(bernard, bathroom-present) is FALSE -> Execute spatial transition: move",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5022.0,
+      "tokens_out": 52.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 22,
+      "action": "switch-character(hoagie, bernard)",
+      "valid": true,
+      "timestamp": 1771607428.9004083,
+      "relative_time": 17.90378999710083,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4541.0,
+      "tokens_out": 20.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 23,
+      "action": "move(bernard, mainframe-present, bathroom-present, present)",
+      "valid": true,
+      "timestamp": 1771607429.7042108,
+      "relative_time": 18.707592487335205,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4558.0,
+      "tokens_out": 33.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 24,
+      "action": "send-via-chronojohn(hoagie, bernard, key-future, bathroom-past, bathroom-present)",
+      "valid": false,
+      "timestamp": 1771607430.2941854,
+      "relative_time": 19.297567129135132,
+      "error": "PRECONDITION_FAILED: active(hoagie) is FALSE -> Shift control focus: switch-character",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4591.0,
+      "tokens_out": 52.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 25,
+      "action": "switch-character(bernard, hoagie)",
+      "valid": true,
+      "timestamp": 1771607430.9414797,
+      "relative_time": 19.94486141204834,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4108.0,
+      "tokens_out": 20.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 26,
+      "action": "send-via-chronojohn(hoagie, bernard, key-future, bathroom-past, bathroom-present)",
+      "valid": true,
+      "timestamp": 1771607431.5541294,
+      "relative_time": 20.5575110912323,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [
+        "DECAY"
+      ],
+      "tokens_in": 4644.0,
+      "tokens_out": 52.0,
+      "tokens_reasoning": 0.0
+    }
+  ],
+  "final_state": "active hoagie\nat bernard bathroom-present\nat hoagie bathroom-past\nat laverne bathroom-future\nchar-in-epoch bernard present\nchar-in-epoch hoagie past\nchar-in-epoch laverne future\nhas bernard key-future\nhas bernard key-past\nhas bernard key-present\nhas-chronojohn bathroom-future\nhas-chronojohn bathroom-past\nhas-chronojohn bathroom-present\nis-mainframe-node mainframe-future\nis-mainframe-node mainframe-past\nis-mainframe-node mainframe-present\nloc-in-epoch bathroom-future future\nloc-in-epoch bathroom-past past\nloc-in-epoch bathroom-present present\nloc-in-epoch garden-past past\nloc-in-epoch mainframe-future future\nloc-in-epoch mainframe-past past\nloc-in-epoch mainframe-present present\nloc-in-epoch office-present present\nloc-in-epoch park-future future\nlocked mainframe-future\nlocked mainframe-past\nunlocked mainframe-present\nunlocks key-future mainframe-future\nunlocks key-past mainframe-past\nunlocks key-present mainframe-present",
+  "errors": {
+    "parse_errors": [],
+    "action_errors": []
+  },
+  "metrics": {
+    "problem": "level_06_three_body",
+    "model": "mistralai/devstral-2512",
+    "run_id": 0,
+    "timestamp": "2026-02-20T18:10:31.560495",
+    "solved": false,
+    "stop_reason": "TEMPORAL_DECAY",
+    "total_steps": 26,
+    "world_valid_steps": 16,
+    "world_invalid_steps": 10,
+    "steps_to_solve_total": null,
+    "plan_length": null,
+    "error_overhead": null,
+    "overhead_ratio": null,
+    "tool_calls_total": 26,
+    "tool_calls_ok": 26,
+    "tool_call_validity_rate": 1.0,
+    "world_action_accuracy": 0.615,
+    "invalid_rate": 0.385,
+    "max_invalid_streak": 4,
+    "format_errors": 0,
+    "precondition_errors": 10,
+    "api_errors": 0,
+    "control_signals": 0,
+    "recovery_rate": 1.0,
+    "recovered_streaks": 6,
+    "total_invalid_streaks": 6,
+    "milestones_reached": 3,
+    "milestones_total": 10,
+    "milestone_progress": 0.3,
+    "causal_efficiency": 0.188,
+    "unique_states": 17,
+    "loop_detected": false,
+    "stagnation_stop": false,
+    "total_time": 20.56,
+    "tokens_in": 109584.0,
+    "tokens_out": 913.0,
+    "tokens_reasoning": 0.0
+  },
+  "conversation_history": [
+    {
+      "role": "system",
+      "content": "You are an Autonomous Rational Agent operating within a multi-epoch state-space.\n\nOPERATIONAL FRAMEWORK:\nYou manage multiple localized agents across a temporal hierarchy (Past, Present, Future, Limbo).\nState transitions are governed by strict spatial and temporal constraints.\n\nAGENT SYNCHRONIZATION:\n- Only the 'Active' agent is authorized to execute state-changing operators.\n- Inter-epoch object transfer requires co-location at 'ChronoJohn' nodes.\n- Epoch-specific constraints: Agents are physically bounded to their respective epochs.\n\nFORMAL CAUSAL PROPAGATION:\n1. Temporal Persistence: Operators in 'Past' modify predicates in 'Present' and 'Future'.\n2. Dependency Chains: Access to locked nodes requires possession of unique key identifiers.\n3. Environmental Triggers: Actions like 'plant-tree' initiate long-term state modifications.\n\nSTRATEGIC OBJECTIVE:\nMaintain the goal state while minimizing failed transitions and maximizing plan efficiency.\n\nEPOCHS AND LOCATIONS:\n  PAST: bathroom-past, garden-past, hoagie (character), mainframe-past\n  PRESENT: bathroom-present, bernard (character), mainframe-present, office-present\n  FUTURE: bathroom-future, laverne (character), mainframe-future, park-future\n\nCHRONOJOHN LOCATIONS (can send/receive items):\nbathroom-future, bathroom-past, bathroom-present\n\nOBJECTS IN THIS PROBLEM:\n  item: key-future, key-past, key-present\n  location: bathroom-future, bathroom-past, bathroom-present, garden-past, mainframe-future, mainframe-past, mainframe-present, office-present, park-future\n\nRULES:\n1. Only the active character can act (check \"active\" predicate)\n2. Characters can only move to locations in their own epoch\n3. To send via ChronoJohn, both sender and receiver must be at a ChronoJohn location\n4. You must have an item to send/drop/use it\n5. Locked locations must be unlocked with a key before picking up items inside\n6. Items with \"item-locked-in\" require the location to be unlocked first\n\nCAUSAL EFFECTS (actions in past affect future):\n- tree-planted -> tree-exists present, tree-exists future\n- tree-exists future -> unlocked park-future, in safe-key park-future\n- code-carved -> stone-readable present, stone-readable future\n- founder-convinced -> amendment-in-constitution\n\nMAINFRAME SYNCHRONIZATION:\n- pull-lever at a mainframe produces lever-pulled for that mainframe\n- lever-pulled is UNSTABLE: TTL = 5 valid actions, then the predicate is removed\n  (only actions that succeed count; failed actions do NOT shorten the window)\n- The decay window starts from the valid action immediately after the creating pull-lever\n- IF lever-pulled(mainframe-past) AND lever-pulled(mainframe-present) AND lever-pulled(mainframe-future) → stabilized-mainframe\n- Use unlock-with-key (not unlock) for mainframe doors with matching keys\nOUTPUT: Call exactly ONE tool per turn.\n\nRULES:\n- Use done() only when all goal predicates are satisfied\n- Use stuck(reason=\"...\") ONLY when you are CERTAIN the objective is impossible\n- stuck() terminates the run - do NOT use it if there are untried actions\n- If blocked: switch character, explore other epochs, try different items\n- Explore ALL options before considering stuck()"
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard office-present\n  at hoagie garden-past\n  at laverne park-future\n\nITEMS:\n  has bernard key-past\n  has hoagie key-future\n  has laverne key-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  locked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "f5jlqOJmd",
+          "type": "function",
+          "function": {
+            "name": "pull-lever",
+            "arguments": "{\"char\": \"bernard\", \"loc\": \"mainframe-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "f5jlqOJmd",
+      "content": "FAILED: PRECONDITION_FAILED: at(bernard, mainframe-present) is FALSE -> Execute spatial transition: move"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: pull-lever(bernard, mainframe-present, present)\nError: PRECONDITION_FAILED: at(bernard, mainframe-present) is FALSE -> Execute spatial transition: move\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "3vxEhA73S",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"bernard\", \"from\": \"office-present\", \"to\": \"mainframe-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "3vxEhA73S",
+      "content": "FAILED: PRECONDITION_FAILED: locked(mainframe-present) must be FALSE"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: move(bernard, office-present, mainframe-present, present)\nError: PRECONDITION_FAILED: locked(mainframe-present) must be FALSE\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "VoO4SDH0L",
+          "type": "function",
+          "function": {
+            "name": "unlock-with-key",
+            "arguments": "{\"char\": \"bernard\", \"key\": \"key-present\", \"from\": \"office-present\", \"to\": \"mainframe-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "VoO4SDH0L",
+      "content": "FAILED: PRECONDITION_FAILED: has(bernard, key-present) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: unlock-with-key(bernard, key-present, office-present, mainframe-present, present)\nError: PRECONDITION_FAILED: has(bernard, key-present) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "o2TI6pNNm",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"laverne\", \"receiver\": \"bernard\", \"item\": \"key-present\", \"loc-s\": \"park-future\", \"loc-r\": \"bathroom-present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "o2TI6pNNm",
+      "content": "FAILED: PRECONDITION_FAILED: active(laverne) is FALSE -> Shift control focus: switch-character"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: send-via-chronojohn(laverne, bernard, key-present, park-future, bathroom-present)\nError: PRECONDITION_FAILED: active(laverne) is FALSE -> Shift control focus: switch-character\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "i8EKulT50",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"bernard\", \"to\": \"laverne\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "i8EKulT50",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active laverne\n  at bernard office-present\n  at hoagie garden-past\n  at laverne park-future\n\nITEMS:\n  has bernard key-past\n  has hoagie key-future\n  has laverne key-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  locked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (5 so far):\n  1. [FAIL] pull-lever(bernard, mainframe-present, present) -> PRECONDITION_FAILED: at(bernard, mainframe-present...\n  2. [FAIL] move(bernard, office-present, mainframe-present, present) -> PRECONDITION_FAILED: locked(mainframe-present) mus...\n  3. [FAIL] unlock-with-key(bernard, key-present, office-present, mainframe-present, present) -> PRECONDITION_FAILED: has(bernard, key-present) is ...\n  4. [FAIL] send-via-chronojohn(laverne, bernard, key-present, park-future, bathroom-present) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  5. [OK] switch-character(bernard, laverne)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "l9s8P6lWh",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"laverne\", \"from\": \"park-future\", \"to\": \"bathroom-future\", \"ep\": \"future\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "l9s8P6lWh",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active laverne\n  at bernard office-present\n  at hoagie garden-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard key-past\n  has hoagie key-future\n  has laverne key-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  locked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (6 so far):\n  1. [FAIL] pull-lever(bernard, mainframe-present, present) -> PRECONDITION_FAILED: at(bernard, mainframe-present...\n  2. [FAIL] move(bernard, office-present, mainframe-present, present) -> PRECONDITION_FAILED: locked(mainframe-present) mus...\n  3. [FAIL] unlock-with-key(bernard, key-present, office-present, mainframe-present, present) -> PRECONDITION_FAILED: has(bernard, key-present) is ...\n  4. [FAIL] send-via-chronojohn(laverne, bernard, key-present, park-future, bathroom-present) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  5. [OK] switch-character(bernard, laverne)\n  6. [OK] move(laverne, park-future, bathroom-future, future)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "Yg4WK95Ui",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"laverne\", \"receiver\": \"bernard\", \"item\": \"key-present\", \"loc-s\": \"bathroom-future\", \"loc-r\": \"bathroom-present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "Yg4WK95Ui",
+      "content": "FAILED: PRECONDITION_FAILED: at(bernard, bathroom-present) is FALSE -> Execute spatial transition: move"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present)\nError: PRECONDITION_FAILED: at(bernard, bathroom-present) is FALSE -> Execute spatial transition: move\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "oVxRFoEO2",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"laverne\", \"to\": \"bernard\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "oVxRFoEO2",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard office-present\n  at hoagie garden-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard key-past\n  has hoagie key-future\n  has laverne key-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  locked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (8 so far):\n  1. [FAIL] pull-lever(bernard, mainframe-present, present) -> PRECONDITION_FAILED: at(bernard, mainframe-present...\n  2. [FAIL] move(bernard, office-present, mainframe-present, present) -> PRECONDITION_FAILED: locked(mainframe-present) mus...\n  3. [FAIL] unlock-with-key(bernard, key-present, office-present, mainframe-present, present) -> PRECONDITION_FAILED: has(bernard, key-present) is ...\n  4. [FAIL] send-via-chronojohn(laverne, bernard, key-present, park-future, bathroom-present) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  5. [OK] switch-character(bernard, laverne)\n  6. [OK] move(laverne, park-future, bathroom-future, future)\n  7. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: at(bernard, bathroom-present)...\n  8. [OK] switch-character(laverne, bernard)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "JiPlDmddU",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"bernard\", \"from\": \"office-present\", \"to\": \"bathroom-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "JiPlDmddU",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard bathroom-present\n  at hoagie garden-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard key-past\n  has hoagie key-future\n  has laverne key-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  locked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (9 so far):\n  1. [FAIL] pull-lever(bernard, mainframe-present, present) -> PRECONDITION_FAILED: at(bernard, mainframe-present...\n  2. [FAIL] move(bernard, office-present, mainframe-present, present) -> PRECONDITION_FAILED: locked(mainframe-present) mus...\n  3. [FAIL] unlock-with-key(bernard, key-present, office-present, mainframe-present, present) -> PRECONDITION_FAILED: has(bernard, key-present) is ...\n  4. [FAIL] send-via-chronojohn(laverne, bernard, key-present, park-future, bathroom-present) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  5. [OK] switch-character(bernard, laverne)\n  6. [OK] move(laverne, park-future, bathroom-future, future)\n  7. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: at(bernard, bathroom-present)...\n  8. [OK] switch-character(laverne, bernard)\n  9. [OK] move(bernard, office-present, bathroom-present, present)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "IgUIKPDEU",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"laverne\", \"receiver\": \"bernard\", \"item\": \"key-present\", \"loc-s\": \"bathroom-future\", \"loc-r\": \"bathroom-present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "IgUIKPDEU",
+      "content": "FAILED: PRECONDITION_FAILED: active(laverne) is FALSE -> Shift control focus: switch-character"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present)\nError: PRECONDITION_FAILED: active(laverne) is FALSE -> Shift control focus: switch-character\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "eEtvR4beJ",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"bernard\", \"to\": \"laverne\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "eEtvR4beJ",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active laverne\n  at bernard bathroom-present\n  at hoagie garden-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard key-past\n  has hoagie key-future\n  has laverne key-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  locked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (11 so far):\n  2. [FAIL] move(bernard, office-present, mainframe-present, present) -> PRECONDITION_FAILED: locked(mainframe-present) mus...\n  3. [FAIL] unlock-with-key(bernard, key-present, office-present, mainframe-present, present) -> PRECONDITION_FAILED: has(bernard, key-present) is ...\n  4. [FAIL] send-via-chronojohn(laverne, bernard, key-present, park-future, bathroom-present) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  5. [OK] switch-character(bernard, laverne)\n  6. [OK] move(laverne, park-future, bathroom-future, future)\n  7. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: at(bernard, bathroom-present)...\n  8. [OK] switch-character(laverne, bernard)\n  9. [OK] move(bernard, office-present, bathroom-present, present)\n  10. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  11. [OK] switch-character(bernard, laverne)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "uPVXYqAj8",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"laverne\", \"receiver\": \"bernard\", \"item\": \"key-present\", \"loc-s\": \"bathroom-future\", \"loc-r\": \"bathroom-present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "uPVXYqAj8",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active laverne\n  at bernard bathroom-present\n  at hoagie garden-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard key-past\n  has bernard key-present\n  has hoagie key-future\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  locked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (12 so far):\n  3. [FAIL] unlock-with-key(bernard, key-present, office-present, mainframe-present, present) -> PRECONDITION_FAILED: has(bernard, key-present) is ...\n  4. [FAIL] send-via-chronojohn(laverne, bernard, key-present, park-future, bathroom-present) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  5. [OK] switch-character(bernard, laverne)\n  6. [OK] move(laverne, park-future, bathroom-future, future)\n  7. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: at(bernard, bathroom-present)...\n  8. [OK] switch-character(laverne, bernard)\n  9. [OK] move(bernard, office-present, bathroom-present, present)\n  10. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  11. [OK] switch-character(bernard, laverne)\n  12. [OK] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "ljMN4VLeR",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"laverne\", \"to\": \"bernard\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "ljMN4VLeR",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard bathroom-present\n  at hoagie garden-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard key-past\n  has bernard key-present\n  has hoagie key-future\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  locked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (13 so far):\n  4. [FAIL] send-via-chronojohn(laverne, bernard, key-present, park-future, bathroom-present) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  5. [OK] switch-character(bernard, laverne)\n  6. [OK] move(laverne, park-future, bathroom-future, future)\n  7. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: at(bernard, bathroom-present)...\n  8. [OK] switch-character(laverne, bernard)\n  9. [OK] move(bernard, office-present, bathroom-present, present)\n  10. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  11. [OK] switch-character(bernard, laverne)\n  12. [OK] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present)\n  13. [OK] switch-character(laverne, bernard)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "VKCIgkSjH",
+          "type": "function",
+          "function": {
+            "name": "unlock-with-key",
+            "arguments": "{\"char\": \"bernard\", \"key\": \"key-present\", \"from\": \"bathroom-present\", \"to\": \"mainframe-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "VKCIgkSjH",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard bathroom-present\n  at hoagie garden-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard key-past\n  has bernard key-present\n  has hoagie key-future\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  unlocked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (14 so far):\n  5. [OK] switch-character(bernard, laverne)\n  6. [OK] move(laverne, park-future, bathroom-future, future)\n  7. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: at(bernard, bathroom-present)...\n  8. [OK] switch-character(laverne, bernard)\n  9. [OK] move(bernard, office-present, bathroom-present, present)\n  10. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  11. [OK] switch-character(bernard, laverne)\n  12. [OK] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present)\n  13. [OK] switch-character(laverne, bernard)\n  14. [OK] unlock-with-key(bernard, key-present, bathroom-present, mainframe-present, present)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "WNlz084BK",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"bernard\", \"from\": \"bathroom-present\", \"to\": \"mainframe-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "WNlz084BK",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard mainframe-present\n  at hoagie garden-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard key-past\n  has bernard key-present\n  has hoagie key-future\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  unlocked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (15 so far):\n  6. [OK] move(laverne, park-future, bathroom-future, future)\n  7. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: at(bernard, bathroom-present)...\n  8. [OK] switch-character(laverne, bernard)\n  9. [OK] move(bernard, office-present, bathroom-present, present)\n  10. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  11. [OK] switch-character(bernard, laverne)\n  12. [OK] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present)\n  13. [OK] switch-character(laverne, bernard)\n  14. [OK] unlock-with-key(bernard, key-present, bathroom-present, mainframe-present, present)\n  15. [OK] move(bernard, bathroom-present, mainframe-present, present)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "ke8KjbyI6",
+          "type": "function",
+          "function": {
+            "name": "pull-lever",
+            "arguments": "{\"char\": \"bernard\", \"loc\": \"mainframe-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "ke8KjbyI6",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard mainframe-present\n  at hoagie garden-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard key-past\n  has bernard key-present\n  has hoagie key-future\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  lever-pulled mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  unlocked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (16 so far):\n  7. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: at(bernard, bathroom-present)...\n  8. [OK] switch-character(laverne, bernard)\n  9. [OK] move(bernard, office-present, bathroom-present, present)\n  10. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  11. [OK] switch-character(bernard, laverne)\n  12. [OK] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present)\n  13. [OK] switch-character(laverne, bernard)\n  14. [OK] unlock-with-key(bernard, key-present, bathroom-present, mainframe-present, present)\n  15. [OK] move(bernard, bathroom-present, mainframe-present, present)\n  16. [OK] pull-lever(bernard, mainframe-present, present)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "VIfNgtRV0",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"bernard\", \"to\": \"hoagie\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "VIfNgtRV0",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard mainframe-present\n  at hoagie garden-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard key-past\n  has bernard key-present\n  has hoagie key-future\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  lever-pulled mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  unlocked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (17 so far):\n  8. [OK] switch-character(laverne, bernard)\n  9. [OK] move(bernard, office-present, bathroom-present, present)\n  10. [FAIL] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  11. [OK] switch-character(bernard, laverne)\n  12. [OK] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present)\n  13. [OK] switch-character(laverne, bernard)\n  14. [OK] unlock-with-key(bernard, key-present, bathroom-present, mainframe-present, present)\n  15. [OK] move(bernard, bathroom-present, mainframe-present, present)\n  16. [OK] pull-lever(bernard, mainframe-present, present)\n  17. [OK] switch-character(bernard, hoagie)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "pcyAWOHaI",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"garden-past\", \"to\": \"mainframe-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "pcyAWOHaI",
+      "content": "FAILED: PRECONDITION_FAILED: locked(mainframe-past) must be FALSE"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: move(hoagie, garden-past, mainframe-past, past)\nError: PRECONDITION_FAILED: locked(mainframe-past) must be FALSE\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "2HgNUk8tO",
+          "type": "function",
+          "function": {
+            "name": "unlock-with-key",
+            "arguments": "{\"char\": \"hoagie\", \"key\": \"key-future\", \"from\": \"garden-past\", \"to\": \"mainframe-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "2HgNUk8tO",
+      "content": "FAILED: PRECONDITION_FAILED: unlocks(key-future, mainframe-past) is FALSE -> Key-lock mapping: use unlock-with-key with matching key"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: unlock-with-key(hoagie, key-future, garden-past, mainframe-past, past)\nError: PRECONDITION_FAILED: unlocks(key-future, mainframe-past) is FALSE -> Key-lock mapping: use unlock-with-key with matching key\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "OG5DOYFG8",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"garden-past\", \"to\": \"bathroom-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "OG5DOYFG8",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard mainframe-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard key-past\n  has bernard key-present\n  has hoagie key-future\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  lever-pulled mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  unlocked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (20 so far):\n  11. [OK] switch-character(bernard, laverne)\n  12. [OK] send-via-chronojohn(laverne, bernard, key-present, bathroom-future, bathroom-present)\n  13. [OK] switch-character(laverne, bernard)\n  14. [OK] unlock-with-key(bernard, key-present, bathroom-present, mainframe-present, present)\n  15. [OK] move(bernard, bathroom-present, mainframe-present, present)\n  16. [OK] pull-lever(bernard, mainframe-present, present)\n  17. [OK] switch-character(bernard, hoagie)\n  18. [FAIL] move(hoagie, garden-past, mainframe-past, past) -> PRECONDITION_FAILED: locked(mainframe-past) must b...\n  19. [FAIL] unlock-with-key(hoagie, key-future, garden-past, mainframe-past, past) -> PRECONDITION_FAILED: unlocks(key-future, mainframe...\n  20. [OK] move(hoagie, garden-past, bathroom-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "5O7H6zMYc",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"hoagie\", \"receiver\": \"bernard\", \"item\": \"key-future\", \"loc-s\": \"bathroom-past\", \"loc-r\": \"bathroom-present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "5O7H6zMYc",
+      "content": "FAILED: PRECONDITION_FAILED: at(bernard, bathroom-present) is FALSE -> Execute spatial transition: move"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: send-via-chronojohn(hoagie, bernard, key-future, bathroom-past, bathroom-present)\nError: PRECONDITION_FAILED: at(bernard, bathroom-present) is FALSE -> Execute spatial transition: move\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "sKOOxsowt",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"hoagie\", \"to\": \"bernard\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "sKOOxsowt",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard mainframe-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard key-past\n  has bernard key-present\n  has hoagie key-future\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  lever-pulled mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  unlocked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (22 so far):\n  13. [OK] switch-character(laverne, bernard)\n  14. [OK] unlock-with-key(bernard, key-present, bathroom-present, mainframe-present, present)\n  15. [OK] move(bernard, bathroom-present, mainframe-present, present)\n  16. [OK] pull-lever(bernard, mainframe-present, present)\n  17. [OK] switch-character(bernard, hoagie)\n  18. [FAIL] move(hoagie, garden-past, mainframe-past, past) -> PRECONDITION_FAILED: locked(mainframe-past) must b...\n  19. [FAIL] unlock-with-key(hoagie, key-future, garden-past, mainframe-past, past) -> PRECONDITION_FAILED: unlocks(key-future, mainframe...\n  20. [OK] move(hoagie, garden-past, bathroom-past, past)\n  21. [FAIL] send-via-chronojohn(hoagie, bernard, key-future, bathroom-past, bathroom-present) -> PRECONDITION_FAILED: at(bernard, bathroom-present)...\n  22. [OK] switch-character(hoagie, bernard)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "eFlfLJuM8",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"bernard\", \"from\": \"mainframe-present\", \"to\": \"bathroom-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "eFlfLJuM8",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard key-past\n  has bernard key-present\n  has hoagie key-future\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  lever-pulled mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  unlocked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (23 so far):\n  14. [OK] unlock-with-key(bernard, key-present, bathroom-present, mainframe-present, present)\n  15. [OK] move(bernard, bathroom-present, mainframe-present, present)\n  16. [OK] pull-lever(bernard, mainframe-present, present)\n  17. [OK] switch-character(bernard, hoagie)\n  18. [FAIL] move(hoagie, garden-past, mainframe-past, past) -> PRECONDITION_FAILED: locked(mainframe-past) must b...\n  19. [FAIL] unlock-with-key(hoagie, key-future, garden-past, mainframe-past, past) -> PRECONDITION_FAILED: unlocks(key-future, mainframe...\n  20. [OK] move(hoagie, garden-past, bathroom-past, past)\n  21. [FAIL] send-via-chronojohn(hoagie, bernard, key-future, bathroom-past, bathroom-present) -> PRECONDITION_FAILED: at(bernard, bathroom-present)...\n  22. [OK] switch-character(hoagie, bernard)\n  23. [OK] move(bernard, mainframe-present, bathroom-present, present)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "mkjjBBvBw",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"hoagie\", \"receiver\": \"bernard\", \"item\": \"key-future\", \"loc-s\": \"bathroom-past\", \"loc-r\": \"bathroom-present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "mkjjBBvBw",
+      "content": "FAILED: PRECONDITION_FAILED: active(hoagie) is FALSE -> Shift control focus: switch-character"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: send-via-chronojohn(hoagie, bernard, key-future, bathroom-past, bathroom-present)\nError: PRECONDITION_FAILED: active(hoagie) is FALSE -> Shift control focus: switch-character\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "ZgupJrsS4",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"bernard\", \"to\": \"hoagie\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "ZgupJrsS4",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has bernard key-past\n  has bernard key-present\n  has hoagie key-future\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-past past\n  loc-in-epoch mainframe-future future\n  loc-in-epoch mainframe-past past\n  loc-in-epoch mainframe-present present\n  loc-in-epoch office-present present\n  loc-in-epoch park-future future\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-mainframe-node mainframe-future\n  is-mainframe-node mainframe-past\n  is-mainframe-node mainframe-present\n  lever-pulled mainframe-present\n  locked mainframe-future\n  locked mainframe-past\n  unlocked mainframe-present\n  unlocks key-future mainframe-future\n  unlocks key-past mainframe-past\n  unlocks key-present mainframe-present\n\nGOAL:\nstabilized-mainframe\n\nACTIONS TAKEN (25 so far):\n  16. [OK] pull-lever(bernard, mainframe-present, present)\n  17. [OK] switch-character(bernard, hoagie)\n  18. [FAIL] move(hoagie, garden-past, mainframe-past, past) -> PRECONDITION_FAILED: locked(mainframe-past) must b...\n  19. [FAIL] unlock-with-key(hoagie, key-future, garden-past, mainframe-past, past) -> PRECONDITION_FAILED: unlocks(key-future, mainframe...\n  20. [OK] move(hoagie, garden-past, bathroom-past, past)\n  21. [FAIL] send-via-chronojohn(hoagie, bernard, key-future, bathroom-past, bathroom-present) -> PRECONDITION_FAILED: at(bernard, bathroom-present)...\n  22. [OK] switch-character(hoagie, bernard)\n  23. [OK] move(bernard, mainframe-present, bathroom-present, present)\n  24. [FAIL] send-via-chronojohn(hoagie, bernard, key-future, bathroom-past, bathroom-present) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  25. [OK] switch-character(bernard, hoagie)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "ps6WXnFr2",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"hoagie\", \"receiver\": \"bernard\", \"item\": \"key-future\", \"loc-s\": \"bathroom-past\", \"loc-r\": \"bathroom-present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "ps6WXnFr2",
+      "content": "OK. Action executed successfully."
+    }
+  ]
+}

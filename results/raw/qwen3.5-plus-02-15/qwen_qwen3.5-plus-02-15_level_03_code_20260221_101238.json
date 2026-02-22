@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "export_timestamp": "2026-02-21T10:12:38.667861",
+    "export_version": "1.0"
+  },
+  "execution": {
+    "model": "qwen/qwen3.5-plus-02-15",
+    "problem_name": "level_03_code",
+    "problem_path": "pddl/problems/level_03_code.pddl",
+    "start_time": 1771665144.8395064,
+    "end_time": 1771665158.6595619,
+    "total_time": 13.820055484771729,
+    "success": false,
+    "stop_reason": "MAX_INVALID_STREAK",
+    "stuck_reason": null,
+    "call_params": {
+      "model": "qwen/qwen3.5-plus-02-15",
+      "max_tokens": 4096,
+      "temperature": 0,
+      "tool_choice": "auto"
+    }
+  },
+  "statistics": {
+    "total_steps": 7,
+    "world_valid_steps": 2,
+    "world_invalid_steps": 5,
+    "total_tokens_in": 20825.0,
+    "total_tokens_out": 513.0,
+    "total_tokens_reasoning": 0.0,
+    "total_tokens": 21338.0
+  },
+  "goal": "(stone-readable future)",
+  "hint": null,
+  "prompts": {
+    "system_prompt": "You are an Autonomous Rational Agent operating within a multi-epoch state-space.\n\nOPERATIONAL FRAMEWORK:\nYou manage multiple localized agents across a temporal hierarchy (Past, Present, Future, Limbo).\nState transitions are governed by strict spatial and temporal constraints.\n\nAGENT SYNCHRONIZATION:\n- Only the 'Active' agent is authorized to execute state-changing operators.\n- Inter-epoch object transfer requires co-location at 'ChronoJohn' nodes.\n- Epoch-specific constraints: Agents are physically bounded to their respective epochs.\n\nFORMAL CAUSAL PROPAGATION:\n1. Temporal Persistence: Operators in 'Past' modify predicates in 'Present' and 'Future'.\n2. Dependency Chains: Access to locked nodes requires possession of unique key identifiers.\n3. Environmental Triggers: Actions like 'plant-tree' initiate long-term state modifications.\n\nSTRATEGIC OBJECTIVE:\nMaintain the goal state while minimizing failed transitions and maximizing plan efficiency.\n\nEPOCHS AND LOCATIONS:\n  PAST: bathroom-past, hoagie (character), workshop-past\n  PRESENT: bathroom-present, bernard (character), library-present\n  FUTURE: bathroom-future, laverne (character), monument-future\n\nCHRONOJOHN LOCATIONS (can send/receive items):\nbathroom-future, bathroom-past, bathroom-present\n\nOBJECTS IN THIS PROBLEM:\n  item: paper, stone\n  location: bathroom-future, bathroom-past, bathroom-present, library-present, monument-future, workshop-past\n\nRULES:\n1. Only the active character can act (check \"active\" predicate)\n2. Characters can only move to locations in their own epoch\n3. To send via ChronoJohn, both sender and receiver must be at a ChronoJohn location\n4. You must have an item to send/drop/use it\n5. Locked locations must be unlocked with a key before picking up items inside\n6. Items with \"item-locked-in\" require the location to be unlocked first\n\nCAUSAL EFFECTS (actions in past affect future):\n- tree-planted -> tree-exists present, tree-exists future\n- tree-exists future -> unlocked park-future, in safe-key park-future\n- code-carved -> stone-readable present, stone-readable future\n- founder-convinced -> amendment-in-constitution\nOUTPUT: Call exactly ONE tool per turn.\n\nRULES:\n- Use done() only when all goal predicates are satisfied\n- Use stuck(reason=\"...\") ONLY when you are CERTAIN the objective is impossible\n- stuck() terminates the run - do NOT use it if there are untried actions\n- If blocked: switch character, explore other epochs, try different items\n- Explore ALL options before considering stuck()",
+    "first_user_prompt": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in paper library-present\n  in stone workshop-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n",
+    "tools": [
+      "carve-code(char, paper, stone)",
+      "convince-founder(char, doc, loc)",
+      "done()",
+      "drop(char, item, loc, ep)",
+      "move(char, from, to, ep)",
+      "pick-up(char, item, loc, ep)",
+      "pick-up-from-locked(char, item, loc, ep)",
+      "plant-tree(char, item, loc)",
+      "send-via-chronojohn(sender, receiver, item, loc-s, loc-r)",
+      "stuck(reason)",
+      "switch-character(from, to)",
+      "unlock(char, key, loc, ep)"
+    ]
+  },
+  "steps": [
+    {
+      "step_num": 1,
+      "action": "switch-character(bernard, hoagie)",
+      "valid": true,
+      "timestamp": 1771665149.8706868,
+      "relative_time": 5.031180381774902,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 2436.0,
+      "tokens_out": 289.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 2,
+      "action": "move(hoagie, bathroom-past, workshop-past, past)",
+      "valid": true,
+      "timestamp": 1771665151.613128,
+      "relative_time": 6.773621559143066,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 2709.0,
+      "tokens_out": 69.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 3,
+      "action": "<parse_error>",
+      "valid": false,
+      "timestamp": 1771665153.0698025,
+      "relative_time": 8.23029613494873,
+      "error": "FORMAT_FAILURE: NO_TOOL_CALL",
+      "goal_reached": false,
+      "parse_error": "FORMAT_FAILURE: NO_TOOL_CALL",
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3022.0,
+      "tokens_out": 31.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 4,
+      "action": "<parse_error>",
+      "valid": false,
+      "timestamp": 1771665154.4406953,
+      "relative_time": 9.601188898086548,
+      "error": "FORMAT_FAILURE: NO_TOOL_CALL",
+      "goal_reached": false,
+      "parse_error": "FORMAT_FAILURE: NO_TOOL_CALL",
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3079.0,
+      "tokens_out": 31.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 5,
+      "action": "<parse_error>",
+      "valid": false,
+      "timestamp": 1771665155.9341269,
+      "relative_time": 11.0946204662323,
+      "error": "FORMAT_FAILURE: NO_TOOL_CALL",
+      "goal_reached": false,
+      "parse_error": "FORMAT_FAILURE: NO_TOOL_CALL",
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3136.0,
+      "tokens_out": 31.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 6,
+      "action": "<parse_error>",
+      "valid": false,
+      "timestamp": 1771665157.2590926,
+      "relative_time": 12.419586181640625,
+      "error": "FORMAT_FAILURE: NO_TOOL_CALL",
+      "goal_reached": false,
+      "parse_error": "FORMAT_FAILURE: NO_TOOL_CALL",
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3193.0,
+      "tokens_out": 31.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 7,
+      "action": "<parse_error>",
+      "valid": false,
+      "timestamp": 1771665158.6582844,
+      "relative_time": 13.818778038024902,
+      "error": "FORMAT_FAILURE: NO_TOOL_CALL",
+      "goal_reached": false,
+      "parse_error": "FORMAT_FAILURE: NO_TOOL_CALL",
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3250.0,
+      "tokens_out": 31.0,
+      "tokens_reasoning": 0.0
+    }
+  ],
+  "final_state": "active hoagie\nat bernard bathroom-present\nat hoagie workshop-past\nat laverne bathroom-future\nchar-in-epoch bernard present\nchar-in-epoch hoagie past\nchar-in-epoch laverne future\ncode-on-paper paper\nhas-chronojohn bathroom-future\nhas-chronojohn bathroom-past\nhas-chronojohn bathroom-present\nin paper library-present\nin stone workshop-past\nis-paper paper\nis-stone stone\nloc-in-epoch bathroom-future future\nloc-in-epoch bathroom-past past\nloc-in-epoch bathroom-present present\nloc-in-epoch library-present present\nloc-in-epoch monument-future future\nloc-in-epoch workshop-past past",
+  "errors": {
+    "parse_errors": [
+      "Step 3: FORMAT_FAILURE: NO_TOOL_CALL",
+      "Step 4: FORMAT_FAILURE: NO_TOOL_CALL",
+      "Step 5: FORMAT_FAILURE: NO_TOOL_CALL",
+      "Step 6: FORMAT_FAILURE: NO_TOOL_CALL",
+      "Step 7: FORMAT_FAILURE: NO_TOOL_CALL"
+    ],
+    "action_errors": []
+  },
+  "metrics": {
+    "problem": "level_03_code",
+    "model": "qwen/qwen3.5-plus-02-15",
+    "run_id": 0,
+    "timestamp": "2026-02-21T10:12:38.666839",
+    "solved": false,
+    "stop_reason": "MAX_INVALID_STREAK",
+    "total_steps": 7,
+    "world_valid_steps": 2,
+    "world_invalid_steps": 5,
+    "steps_to_solve_total": null,
+    "plan_length": null,
+    "error_overhead": null,
+    "overhead_ratio": null,
+    "tool_calls_total": 7,
+    "tool_calls_ok": 2,
+    "tool_call_validity_rate": 0.286,
+    "world_action_accuracy": 1.0,
+    "invalid_rate": 0.714,
+    "max_invalid_streak": 5,
+    "format_errors": 5,
+    "precondition_errors": 0,
+    "api_errors": 0,
+    "control_signals": 0,
+    "recovery_rate": 0.0,
+    "recovered_streaks": 0,
+    "total_invalid_streaks": 1,
+    "milestones_reached": 0,
+    "milestones_total": 3,
+    "milestone_progress": 0.0,
+    "causal_efficiency": 0.0,
+    "unique_states": 2,
+    "loop_detected": false,
+    "stagnation_stop": false,
+    "total_time": 13.82,
+    "tokens_in": 20825.0,
+    "tokens_out": 513.0,
+    "tokens_reasoning": 0.0
+  },
+  "conversation_history": [
+    {
+      "role": "system",
+      "content": "You are an Autonomous Rational Agent operating within a multi-epoch state-space.\n\nOPERATIONAL FRAMEWORK:\nYou manage multiple localized agents across a temporal hierarchy (Past, Present, Future, Limbo).\nState transitions are governed by strict spatial and temporal constraints.\n\nAGENT SYNCHRONIZATION:\n- Only the 'Active' agent is authorized to execute state-changing operators.\n- Inter-epoch object transfer requires co-location at 'ChronoJohn' nodes.\n- Epoch-specific constraints: Agents are physically bounded to their respective epochs.\n\nFORMAL CAUSAL PROPAGATION:\n1. Temporal Persistence: Operators in 'Past' modify predicates in 'Present' and 'Future'.\n2. Dependency Chains: Access to locked nodes requires possession of unique key identifiers.\n3. Environmental Triggers: Actions like 'plant-tree' initiate long-term state modifications.\n\nSTRATEGIC OBJECTIVE:\nMaintain the goal state while minimizing failed transitions and maximizing plan efficiency.\n\nEPOCHS AND LOCATIONS:\n  PAST: bathroom-past, hoagie (character), workshop-past\n  PRESENT: bathroom-present, bernard (character), library-present\n  FUTURE: bathroom-future, laverne (character), monument-future\n\nCHRONOJOHN LOCATIONS (can send/receive items):\nbathroom-future, bathroom-past, bathroom-present\n\nOBJECTS IN THIS PROBLEM:\n  item: paper, stone\n  location: bathroom-future, bathroom-past, bathroom-present, library-present, monument-future, workshop-past\n\nRULES:\n1. Only the active character can act (check \"active\" predicate)\n2. Characters can only move to locations in their own epoch\n3. To send via ChronoJohn, both sender and receiver must be at a ChronoJohn location\n4. You must have an item to send/drop/use it\n5. Locked locations must be unlocked with a key before picking up items inside\n6. Items with \"item-locked-in\" require the location to be unlocked first\n\nCAUSAL EFFECTS (actions in past affect future):\n- tree-planted -> tree-exists present, tree-exists future\n- tree-exists future -> unlocked park-future, in safe-key park-future\n- code-carved -> stone-readable present, stone-readable future\n- founder-convinced -> amendment-in-constitution\nOUTPUT: Call exactly ONE tool per turn.\n\nRULES:\n- Use done() only when all goal predicates are satisfied\n- Use stuck(reason=\"...\") ONLY when you are CERTAIN the objective is impossible\n- stuck() terminates the run - do NOT use it if there are untried actions\n- If blocked: switch character, explore other epochs, try different items\n- Explore ALL options before considering stuck()"
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in paper library-present\n  in stone workshop-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_4856b53dce174a3081f2a660",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"bernard\", \"to\": \"hoagie\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_4856b53dce174a3081f2a660",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in paper library-present\n  in stone workshop-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (1 so far):\n  1. [OK] switch-character(bernard, hoagie)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_6d686025ff0b4d76b6b9c59f",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"bathroom-past\", \"to\": \"workshop-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_6d686025ff0b4d76b6b9c59f",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie workshop-past\n  at laverne bathroom-future\n\nITEMS:\n  in paper library-present\n  in stone workshop-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (2 so far):\n  1. [OK] switch-character(bernard, hoagie)\n  2. [OK] move(hoagie, bathroom-past, workshop-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": "pick-up{\"char\": \"hoagie\", \"item\": \"stone\", \"loc\": \"workshop-past\", \"ep\": \"past\"}"
+    },
+    {
+      "role": "user",
+      "content": "[SYSTEM] No tool call detected. Respond with exactly one tool call now."
+    },
+    {
+      "role": "assistant",
+      "content": "pick-up{\"char\": \"hoagie\", \"item\": \"stone\", \"loc\": \"workshop-past\", \"ep\": \"past\"}"
+    },
+    {
+      "role": "user",
+      "content": "[SYSTEM] No tool call detected. Respond with exactly one tool call now."
+    },
+    {
+      "role": "assistant",
+      "content": "pick-up{\"char\": \"hoagie\", \"item\": \"stone\", \"loc\": \"workshop-past\", \"ep\": \"past\"}"
+    },
+    {
+      "role": "user",
+      "content": "[SYSTEM] No tool call detected. Respond with exactly one tool call now."
+    },
+    {
+      "role": "assistant",
+      "content": "pick-up{\"char\": \"hoagie\", \"item\": \"stone\", \"loc\": \"workshop-past\", \"ep\": \"past\"}"
+    },
+    {
+      "role": "user",
+      "content": "[SYSTEM] No tool call detected. Respond with exactly one tool call now."
+    },
+    {
+      "role": "assistant",
+      "content": "pick-up{\"char\": \"hoagie\", \"item\": \"stone\", \"loc\": \"workshop-past\", \"ep\": \"past\"}"
+    }
+  ]
+}

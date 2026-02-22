@@ -1,0 +1,1054 @@
+{
+  "meta": {
+    "export_timestamp": "2026-02-20T18:05:37.633348",
+    "export_version": "1.0"
+  },
+  "execution": {
+    "model": "qwen/qwen3-coder-next",
+    "problem_name": "level_03_code",
+    "problem_path": "pddl/problems/level_03_code.pddl",
+    "start_time": 1771607063.047873,
+    "end_time": 1771607137.6223943,
+    "total_time": 74.57452130317688,
+    "success": false,
+    "stop_reason": "MAX_STEPS",
+    "stuck_reason": null,
+    "call_params": {
+      "model": "qwen/qwen3-coder-next",
+      "max_tokens": 4096,
+      "temperature": 0,
+      "tool_choice": "auto"
+    }
+  },
+  "statistics": {
+    "total_steps": 25,
+    "world_valid_steps": 17,
+    "world_invalid_steps": 8,
+    "total_tokens_in": 122377.0,
+    "total_tokens_out": 3064.0,
+    "total_tokens_reasoning": 0.0,
+    "total_tokens": 125441.0
+  },
+  "goal": "(stone-readable future)",
+  "hint": null,
+  "prompts": {
+    "system_prompt": "You are an Autonomous Rational Agent operating within a multi-epoch state-space.\n\nOPERATIONAL FRAMEWORK:\nYou manage multiple localized agents across a temporal hierarchy (Past, Present, Future, Limbo).\nState transitions are governed by strict spatial and temporal constraints.\n\nAGENT SYNCHRONIZATION:\n- Only the 'Active' agent is authorized to execute state-changing operators.\n- Inter-epoch object transfer requires co-location at 'ChronoJohn' nodes.\n- Epoch-specific constraints: Agents are physically bounded to their respective epochs.\n\nFORMAL CAUSAL PROPAGATION:\n1. Temporal Persistence: Operators in 'Past' modify predicates in 'Present' and 'Future'.\n2. Dependency Chains: Access to locked nodes requires possession of unique key identifiers.\n3. Environmental Triggers: Actions like 'plant-tree' initiate long-term state modifications.\n\nSTRATEGIC OBJECTIVE:\nMaintain the goal state while minimizing failed transitions and maximizing plan efficiency.\n\nEPOCHS AND LOCATIONS:\n  PAST: bathroom-past, hoagie (character), workshop-past\n  PRESENT: bathroom-present, bernard (character), library-present\n  FUTURE: bathroom-future, laverne (character), monument-future\n\nCHRONOJOHN LOCATIONS (can send/receive items):\nbathroom-future, bathroom-past, bathroom-present\n\nOBJECTS IN THIS PROBLEM:\n  item: paper, stone\n  location: bathroom-future, bathroom-past, bathroom-present, library-present, monument-future, workshop-past\n\nRULES:\n1. Only the active character can act (check \"active\" predicate)\n2. Characters can only move to locations in their own epoch\n3. To send via ChronoJohn, both sender and receiver must be at a ChronoJohn location\n4. You must have an item to send/drop/use it\n5. Locked locations must be unlocked with a key before picking up items inside\n6. Items with \"item-locked-in\" require the location to be unlocked first\n\nCAUSAL EFFECTS (actions in past affect future):\n- tree-planted -> tree-exists present, tree-exists future\n- tree-exists future -> unlocked park-future, in safe-key park-future\n- code-carved -> stone-readable present, stone-readable future\n- founder-convinced -> amendment-in-constitution\nOUTPUT: Call exactly ONE tool per turn.\n\nRULES:\n- Use done() only when all goal predicates are satisfied\n- Use stuck(reason=\"...\") ONLY when you are CERTAIN the objective is impossible\n- stuck() terminates the run - do NOT use it if there are untried actions\n- If blocked: switch character, explore other epochs, try different items\n- Explore ALL options before considering stuck()",
+    "first_user_prompt": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in paper library-present\n  in stone workshop-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n",
+    "tools": [
+      "carve-code(char, paper, stone)",
+      "convince-founder(char, doc, loc)",
+      "done()",
+      "drop(char, item, loc, ep)",
+      "move(char, from, to, ep)",
+      "pick-up(char, item, loc, ep)",
+      "pick-up-from-locked(char, item, loc, ep)",
+      "plant-tree(char, item, loc)",
+      "send-via-chronojohn(sender, receiver, item, loc-s, loc-r)",
+      "stuck(reason)",
+      "switch-character(from, to)",
+      "unlock(char, key, loc, ep)"
+    ]
+  },
+  "steps": [
+    {
+      "step_num": 1,
+      "action": "move(hoagie, bathroom-past, workshop-past, past)",
+      "valid": false,
+      "timestamp": 1771607091.2116108,
+      "relative_time": 28.163737773895264,
+      "error": "PRECONDITION_FAILED: active(hoagie) is FALSE -> Shift control focus: switch-character",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 2825.0,
+      "tokens_out": 1137.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 2,
+      "action": "switch-character(bernard, hoagie)",
+      "valid": true,
+      "timestamp": 1771607092.4428165,
+      "relative_time": 29.394943475723267,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 2983.0,
+      "tokens_out": 36.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 3,
+      "action": "move(hoagie, bathroom-past, workshop-past, past)",
+      "valid": true,
+      "timestamp": 1771607093.7519493,
+      "relative_time": 30.704076290130615,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3311.0,
+      "tokens_out": 60.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 4,
+      "action": "pick-up(hoagie, stone, workshop-past, past)",
+      "valid": true,
+      "timestamp": 1771607095.246568,
+      "relative_time": 32.198694944381714,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3686.0,
+      "tokens_out": 57.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 5,
+      "action": "move(hoagie, workshop-past, bathroom-past, past)",
+      "valid": true,
+      "timestamp": 1771607096.733293,
+      "relative_time": 33.68542003631592,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4080.0,
+      "tokens_out": 60.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 6,
+      "action": "send-via-chronojohn(hoagie, laverne, stone, bathroom-past, bathroom-future)",
+      "valid": true,
+      "timestamp": 1771607098.1815426,
+      "relative_time": 35.13366961479187,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4500.0,
+      "tokens_out": 79.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 7,
+      "action": "switch-character(hoagie, laverne)",
+      "valid": true,
+      "timestamp": 1771607099.4076192,
+      "relative_time": 36.35974621772766,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4972.0,
+      "tokens_out": 37.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 8,
+      "action": "carve-code(laverne, paper, stone)",
+      "valid": false,
+      "timestamp": 1771607100.893563,
+      "relative_time": 37.84569001197815,
+      "error": "PRECONDITION_FAILED: char-in-epoch(laverne, past) is FALSE",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5119.0,
+      "tokens_out": 46.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 9,
+      "action": "switch-character(laverne, hoagie)",
+      "valid": true,
+      "timestamp": 1771607101.9687107,
+      "relative_time": 38.92083764076233,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5133.0,
+      "tokens_out": 37.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 10,
+      "action": "send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past)",
+      "valid": false,
+      "timestamp": 1771607112.129573,
+      "relative_time": 49.08170008659363,
+      "error": "PRECONDITION_FAILED: active(laverne) is FALSE -> Shift control focus: switch-character",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5279.0,
+      "tokens_out": 705.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 11,
+      "action": "switch-character(hoagie, laverne)",
+      "valid": true,
+      "timestamp": 1771607113.2648685,
+      "relative_time": 50.21699547767639,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5091.0,
+      "tokens_out": 37.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 12,
+      "action": "send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past)",
+      "valid": true,
+      "timestamp": 1771607117.7520826,
+      "relative_time": 54.70420956611633,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5221.0,
+      "tokens_out": 79.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 13,
+      "action": "switch-character(laverne, hoagie)",
+      "valid": true,
+      "timestamp": 1771607119.1717799,
+      "relative_time": 56.12390685081482,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5367.0,
+      "tokens_out": 37.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 14,
+      "action": "move(hoagie, bathroom-past, workshop-past, past)",
+      "valid": true,
+      "timestamp": 1771607120.514706,
+      "relative_time": 57.466832876205444,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5475.0,
+      "tokens_out": 60.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 15,
+      "action": "carve-code(hoagie, paper, stone)",
+      "valid": false,
+      "timestamp": 1771607121.8283474,
+      "relative_time": 58.78047442436218,
+      "error": "PRECONDITION_FAILED: has(hoagie, paper) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5568.0,
+      "tokens_out": 46.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 16,
+      "action": "move(hoagie, workshop-past, bathroom-past, past)",
+      "valid": true,
+      "timestamp": 1771607123.9447198,
+      "relative_time": 60.896846771240234,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5617.0,
+      "tokens_out": 60.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 17,
+      "action": "send-via-chronojohn(laverne, hoagie, paper, bathroom-future, bathroom-past)",
+      "valid": false,
+      "timestamp": 1771607125.639008,
+      "relative_time": 62.591135025024414,
+      "error": "PRECONDITION_FAILED: active(laverne) is FALSE -> Shift control focus: switch-character",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5629.0,
+      "tokens_out": 79.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 18,
+      "action": "switch-character(hoagie, laverne)",
+      "valid": true,
+      "timestamp": 1771607127.1288304,
+      "relative_time": 64.08095741271973,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5686.0,
+      "tokens_out": 37.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 19,
+      "action": "send-via-chronojohn(laverne, hoagie, paper, bathroom-future, bathroom-past)",
+      "valid": false,
+      "timestamp": 1771607129.4099712,
+      "relative_time": 66.3620982170105,
+      "error": "PRECONDITION_FAILED: has(laverne, paper) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5677.0,
+      "tokens_out": 79.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 20,
+      "action": "switch-character(laverne, hoagie)",
+      "valid": true,
+      "timestamp": 1771607130.471046,
+      "relative_time": 67.42317295074463,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5338.0,
+      "tokens_out": 37.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 21,
+      "action": "move(hoagie, bathroom-past, bathroom-present, present)",
+      "valid": false,
+      "timestamp": 1771607132.4724002,
+      "relative_time": 69.42452716827393,
+      "error": "PRECONDITION_FAILED: char-in-epoch(hoagie, present) is FALSE",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5338.0,
+      "tokens_out": 59.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 22,
+      "action": "switch-character(hoagie, bernard)",
+      "valid": true,
+      "timestamp": 1771607133.5110111,
+      "relative_time": 70.46313810348511,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4915.0,
+      "tokens_out": 36.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 23,
+      "action": "pick-up(bernard, paper, library-present, present)",
+      "valid": false,
+      "timestamp": 1771607135.5175214,
+      "relative_time": 72.46964836120605,
+      "error": "PRECONDITION_FAILED: at(bernard, library-present) is FALSE -> Execute spatial transition: move",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5332.0,
+      "tokens_out": 54.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 24,
+      "action": "move(bernard, bathroom-present, library-present, present)",
+      "valid": true,
+      "timestamp": 1771607136.8574574,
+      "relative_time": 73.80958437919617,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4882.0,
+      "tokens_out": 56.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 25,
+      "action": "pick-up(bernard, paper, library-present, present)",
+      "valid": true,
+      "timestamp": 1771607137.6213977,
+      "relative_time": 74.57352471351624,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 5353.0,
+      "tokens_out": 54.0,
+      "tokens_reasoning": 0.0
+    }
+  ],
+  "final_state": "active bernard\nat bernard library-present\nat hoagie bathroom-past\nat laverne bathroom-future\nchar-in-epoch bernard present\nchar-in-epoch hoagie past\nchar-in-epoch laverne future\ncode-on-paper paper\nhas bernard paper\nhas hoagie stone\nhas-chronojohn bathroom-future\nhas-chronojohn bathroom-past\nhas-chronojohn bathroom-present\nis-paper paper\nis-stone stone\nloc-in-epoch bathroom-future future\nloc-in-epoch bathroom-past past\nloc-in-epoch bathroom-present present\nloc-in-epoch library-present present\nloc-in-epoch monument-future future\nloc-in-epoch workshop-past past",
+  "errors": {
+    "parse_errors": [],
+    "action_errors": []
+  },
+  "metrics": {
+    "problem": "level_03_code",
+    "model": "qwen/qwen3-coder-next",
+    "run_id": 0,
+    "timestamp": "2026-02-20T18:05:37.632834",
+    "solved": false,
+    "stop_reason": "MAX_STEPS",
+    "total_steps": 25,
+    "world_valid_steps": 17,
+    "world_invalid_steps": 8,
+    "steps_to_solve_total": null,
+    "plan_length": null,
+    "error_overhead": null,
+    "overhead_ratio": null,
+    "tool_calls_total": 25,
+    "tool_calls_ok": 25,
+    "tool_call_validity_rate": 1.0,
+    "world_action_accuracy": 0.68,
+    "invalid_rate": 0.32,
+    "max_invalid_streak": 1,
+    "format_errors": 0,
+    "precondition_errors": 8,
+    "api_errors": 0,
+    "control_signals": 0,
+    "recovery_rate": 1.0,
+    "recovered_streaks": 8,
+    "total_invalid_streaks": 8,
+    "milestones_reached": 0,
+    "milestones_total": 3,
+    "milestone_progress": 0.0,
+    "causal_efficiency": 0.0,
+    "unique_states": 11,
+    "loop_detected": false,
+    "stagnation_stop": false,
+    "total_time": 74.57,
+    "tokens_in": 122377.0,
+    "tokens_out": 3064.0,
+    "tokens_reasoning": 0.0
+  },
+  "conversation_history": [
+    {
+      "role": "system",
+      "content": "You are an Autonomous Rational Agent operating within a multi-epoch state-space.\n\nOPERATIONAL FRAMEWORK:\nYou manage multiple localized agents across a temporal hierarchy (Past, Present, Future, Limbo).\nState transitions are governed by strict spatial and temporal constraints.\n\nAGENT SYNCHRONIZATION:\n- Only the 'Active' agent is authorized to execute state-changing operators.\n- Inter-epoch object transfer requires co-location at 'ChronoJohn' nodes.\n- Epoch-specific constraints: Agents are physically bounded to their respective epochs.\n\nFORMAL CAUSAL PROPAGATION:\n1. Temporal Persistence: Operators in 'Past' modify predicates in 'Present' and 'Future'.\n2. Dependency Chains: Access to locked nodes requires possession of unique key identifiers.\n3. Environmental Triggers: Actions like 'plant-tree' initiate long-term state modifications.\n\nSTRATEGIC OBJECTIVE:\nMaintain the goal state while minimizing failed transitions and maximizing plan efficiency.\n\nEPOCHS AND LOCATIONS:\n  PAST: bathroom-past, hoagie (character), workshop-past\n  PRESENT: bathroom-present, bernard (character), library-present\n  FUTURE: bathroom-future, laverne (character), monument-future\n\nCHRONOJOHN LOCATIONS (can send/receive items):\nbathroom-future, bathroom-past, bathroom-present\n\nOBJECTS IN THIS PROBLEM:\n  item: paper, stone\n  location: bathroom-future, bathroom-past, bathroom-present, library-present, monument-future, workshop-past\n\nRULES:\n1. Only the active character can act (check \"active\" predicate)\n2. Characters can only move to locations in their own epoch\n3. To send via ChronoJohn, both sender and receiver must be at a ChronoJohn location\n4. You must have an item to send/drop/use it\n5. Locked locations must be unlocked with a key before picking up items inside\n6. Items with \"item-locked-in\" require the location to be unlocked first\n\nCAUSAL EFFECTS (actions in past affect future):\n- tree-planted -> tree-exists present, tree-exists future\n- tree-exists future -> unlocked park-future, in safe-key park-future\n- code-carved -> stone-readable present, stone-readable future\n- founder-convinced -> amendment-in-constitution\nOUTPUT: Call exactly ONE tool per turn.\n\nRULES:\n- Use done() only when all goal predicates are satisfied\n- Use stuck(reason=\"...\") ONLY when you are CERTAIN the objective is impossible\n- stuck() terminates the run - do NOT use it if there are untried actions\n- If blocked: switch character, explore other epochs, try different items\n- Explore ALL options before considering stuck()"
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in paper library-present\n  in stone workshop-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_bb84a7dfb4964b0fa00490ab",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"bathroom-past\", \"to\": \"workshop-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_bb84a7dfb4964b0fa00490ab",
+      "content": "FAILED: PRECONDITION_FAILED: active(hoagie) is FALSE -> Shift control focus: switch-character"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: move(hoagie, bathroom-past, workshop-past, past)\nError: PRECONDITION_FAILED: active(hoagie) is FALSE -> Shift control focus: switch-character\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_fd2983200b004984bf0e67dd",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"bernard\", \"to\": \"hoagie\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_fd2983200b004984bf0e67dd",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in paper library-present\n  in stone workshop-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (2 so far):\n  1. [FAIL] move(hoagie, bathroom-past, workshop-past, past) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  2. [OK] switch-character(bernard, hoagie)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_999d9569550641939da905c8",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"bathroom-past\", \"to\": \"workshop-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_999d9569550641939da905c8",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie workshop-past\n  at laverne bathroom-future\n\nITEMS:\n  in paper library-present\n  in stone workshop-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (3 so far):\n  1. [FAIL] move(hoagie, bathroom-past, workshop-past, past) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  2. [OK] switch-character(bernard, hoagie)\n  3. [OK] move(hoagie, bathroom-past, workshop-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_755469d2229e4f7a956bf407",
+          "type": "function",
+          "function": {
+            "name": "pick-up",
+            "arguments": "{\"char\": \"hoagie\", \"item\": \"stone\", \"loc\": \"workshop-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_755469d2229e4f7a956bf407",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie workshop-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie stone\n  in paper library-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (4 so far):\n  1. [FAIL] move(hoagie, bathroom-past, workshop-past, past) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  2. [OK] switch-character(bernard, hoagie)\n  3. [OK] move(hoagie, bathroom-past, workshop-past, past)\n  4. [OK] pick-up(hoagie, stone, workshop-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_b9bed31ce73d4779b4dd3225",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"workshop-past\", \"to\": \"bathroom-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_b9bed31ce73d4779b4dd3225",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie stone\n  in paper library-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (5 so far):\n  1. [FAIL] move(hoagie, bathroom-past, workshop-past, past) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  2. [OK] switch-character(bernard, hoagie)\n  3. [OK] move(hoagie, bathroom-past, workshop-past, past)\n  4. [OK] pick-up(hoagie, stone, workshop-past, past)\n  5. [OK] move(hoagie, workshop-past, bathroom-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_428bb68d5eb44531b6980856",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"hoagie\", \"receiver\": \"laverne\", \"item\": \"stone\", \"loc-s\": \"bathroom-past\", \"loc-r\": \"bathroom-future\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_428bb68d5eb44531b6980856",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has laverne stone\n  in paper library-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (6 so far):\n  1. [FAIL] move(hoagie, bathroom-past, workshop-past, past) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  2. [OK] switch-character(bernard, hoagie)\n  3. [OK] move(hoagie, bathroom-past, workshop-past, past)\n  4. [OK] pick-up(hoagie, stone, workshop-past, past)\n  5. [OK] move(hoagie, workshop-past, bathroom-past, past)\n  6. [OK] send-via-chronojohn(hoagie, laverne, stone, bathroom-past, bathroom-future)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_c35e9ce8a6834f4dbfb38a4a",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"hoagie\", \"to\": \"laverne\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_c35e9ce8a6834f4dbfb38a4a",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active laverne\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has laverne stone\n  in paper library-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (7 so far):\n  1. [FAIL] move(hoagie, bathroom-past, workshop-past, past) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  2. [OK] switch-character(bernard, hoagie)\n  3. [OK] move(hoagie, bathroom-past, workshop-past, past)\n  4. [OK] pick-up(hoagie, stone, workshop-past, past)\n  5. [OK] move(hoagie, workshop-past, bathroom-past, past)\n  6. [OK] send-via-chronojohn(hoagie, laverne, stone, bathroom-past, bathroom-future)\n  7. [OK] switch-character(hoagie, laverne)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_a2ac2dac25d54e13862b949a",
+          "type": "function",
+          "function": {
+            "name": "carve-code",
+            "arguments": "{\"char\": \"laverne\", \"paper\": \"paper\", \"stone\": \"stone\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_a2ac2dac25d54e13862b949a",
+      "content": "FAILED: PRECONDITION_FAILED: char-in-epoch(laverne, past) is FALSE"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: carve-code(laverne, paper, stone)\nError: PRECONDITION_FAILED: char-in-epoch(laverne, past) is FALSE\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_ac23fb119886454ca768de2f",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"laverne\", \"to\": \"hoagie\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_ac23fb119886454ca768de2f",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has laverne stone\n  in paper library-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (9 so far):\n  1. [FAIL] move(hoagie, bathroom-past, workshop-past, past) -> PRECONDITION_FAILED: active(hoagie) is FALSE -> Sh...\n  2. [OK] switch-character(bernard, hoagie)\n  3. [OK] move(hoagie, bathroom-past, workshop-past, past)\n  4. [OK] pick-up(hoagie, stone, workshop-past, past)\n  5. [OK] move(hoagie, workshop-past, bathroom-past, past)\n  6. [OK] send-via-chronojohn(hoagie, laverne, stone, bathroom-past, bathroom-future)\n  7. [OK] switch-character(hoagie, laverne)\n  8. [FAIL] carve-code(laverne, paper, stone) -> PRECONDITION_FAILED: char-in-epoch(laverne, past) ...\n  9. [OK] switch-character(laverne, hoagie)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_7d0509b0a631486ea0660548",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"laverne\", \"receiver\": \"hoagie\", \"item\": \"stone\", \"loc-s\": \"bathroom-future\", \"loc-r\": \"bathroom-past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_7d0509b0a631486ea0660548",
+      "content": "FAILED: PRECONDITION_FAILED: active(laverne) is FALSE -> Shift control focus: switch-character"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past)\nError: PRECONDITION_FAILED: active(laverne) is FALSE -> Shift control focus: switch-character\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_40188f8ee06c4099a9cb492f",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"hoagie\", \"to\": \"laverne\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_40188f8ee06c4099a9cb492f",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active laverne\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has laverne stone\n  in paper library-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (11 so far):\n  2. [OK] switch-character(bernard, hoagie)\n  3. [OK] move(hoagie, bathroom-past, workshop-past, past)\n  4. [OK] pick-up(hoagie, stone, workshop-past, past)\n  5. [OK] move(hoagie, workshop-past, bathroom-past, past)\n  6. [OK] send-via-chronojohn(hoagie, laverne, stone, bathroom-past, bathroom-future)\n  7. [OK] switch-character(hoagie, laverne)\n  8. [FAIL] carve-code(laverne, paper, stone) -> PRECONDITION_FAILED: char-in-epoch(laverne, past) ...\n  9. [OK] switch-character(laverne, hoagie)\n  10. [FAIL] send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  11. [OK] switch-character(hoagie, laverne)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_25d2eb6c605845d98cf7e899",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"laverne\", \"receiver\": \"hoagie\", \"item\": \"stone\", \"loc-s\": \"bathroom-future\", \"loc-r\": \"bathroom-past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_25d2eb6c605845d98cf7e899",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active laverne\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie stone\n  in paper library-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (12 so far):\n  3. [OK] move(hoagie, bathroom-past, workshop-past, past)\n  4. [OK] pick-up(hoagie, stone, workshop-past, past)\n  5. [OK] move(hoagie, workshop-past, bathroom-past, past)\n  6. [OK] send-via-chronojohn(hoagie, laverne, stone, bathroom-past, bathroom-future)\n  7. [OK] switch-character(hoagie, laverne)\n  8. [FAIL] carve-code(laverne, paper, stone) -> PRECONDITION_FAILED: char-in-epoch(laverne, past) ...\n  9. [OK] switch-character(laverne, hoagie)\n  10. [FAIL] send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  11. [OK] switch-character(hoagie, laverne)\n  12. [OK] send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_31e5c6751edc486f8c8a5d92",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"laverne\", \"to\": \"hoagie\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_31e5c6751edc486f8c8a5d92",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie stone\n  in paper library-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (13 so far):\n  4. [OK] pick-up(hoagie, stone, workshop-past, past)\n  5. [OK] move(hoagie, workshop-past, bathroom-past, past)\n  6. [OK] send-via-chronojohn(hoagie, laverne, stone, bathroom-past, bathroom-future)\n  7. [OK] switch-character(hoagie, laverne)\n  8. [FAIL] carve-code(laverne, paper, stone) -> PRECONDITION_FAILED: char-in-epoch(laverne, past) ...\n  9. [OK] switch-character(laverne, hoagie)\n  10. [FAIL] send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  11. [OK] switch-character(hoagie, laverne)\n  12. [OK] send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past)\n  13. [OK] switch-character(laverne, hoagie)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_2e1445ea2101468bab6c61e0",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"bathroom-past\", \"to\": \"workshop-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2e1445ea2101468bab6c61e0",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie workshop-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie stone\n  in paper library-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (14 so far):\n  5. [OK] move(hoagie, workshop-past, bathroom-past, past)\n  6. [OK] send-via-chronojohn(hoagie, laverne, stone, bathroom-past, bathroom-future)\n  7. [OK] switch-character(hoagie, laverne)\n  8. [FAIL] carve-code(laverne, paper, stone) -> PRECONDITION_FAILED: char-in-epoch(laverne, past) ...\n  9. [OK] switch-character(laverne, hoagie)\n  10. [FAIL] send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  11. [OK] switch-character(hoagie, laverne)\n  12. [OK] send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past)\n  13. [OK] switch-character(laverne, hoagie)\n  14. [OK] move(hoagie, bathroom-past, workshop-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_6e048f068ef64198a569f88a",
+          "type": "function",
+          "function": {
+            "name": "carve-code",
+            "arguments": "{\"char\": \"hoagie\", \"paper\": \"paper\", \"stone\": \"stone\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_6e048f068ef64198a569f88a",
+      "content": "FAILED: PRECONDITION_FAILED: has(hoagie, paper) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: carve-code(hoagie, paper, stone)\nError: PRECONDITION_FAILED: has(hoagie, paper) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_3ffd87b67a564326933ef766",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"workshop-past\", \"to\": \"bathroom-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_3ffd87b67a564326933ef766",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie stone\n  in paper library-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (16 so far):\n  7. [OK] switch-character(hoagie, laverne)\n  8. [FAIL] carve-code(laverne, paper, stone) -> PRECONDITION_FAILED: char-in-epoch(laverne, past) ...\n  9. [OK] switch-character(laverne, hoagie)\n  10. [FAIL] send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  11. [OK] switch-character(hoagie, laverne)\n  12. [OK] send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past)\n  13. [OK] switch-character(laverne, hoagie)\n  14. [OK] move(hoagie, bathroom-past, workshop-past, past)\n  15. [FAIL] carve-code(hoagie, paper, stone) -> PRECONDITION_FAILED: has(hoagie, paper) is FALSE -...\n  16. [OK] move(hoagie, workshop-past, bathroom-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_11658f8ec3c7447b9bcf3c15",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"laverne\", \"receiver\": \"hoagie\", \"item\": \"paper\", \"loc-s\": \"bathroom-future\", \"loc-r\": \"bathroom-past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_11658f8ec3c7447b9bcf3c15",
+      "content": "FAILED: PRECONDITION_FAILED: active(laverne) is FALSE -> Shift control focus: switch-character"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: send-via-chronojohn(laverne, hoagie, paper, bathroom-future, bathroom-past)\nError: PRECONDITION_FAILED: active(laverne) is FALSE -> Shift control focus: switch-character\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_b779457dd517432c9d78566f",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"hoagie\", \"to\": \"laverne\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_b779457dd517432c9d78566f",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active laverne\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie stone\n  in paper library-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (18 so far):\n  9. [OK] switch-character(laverne, hoagie)\n  10. [FAIL] send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  11. [OK] switch-character(hoagie, laverne)\n  12. [OK] send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past)\n  13. [OK] switch-character(laverne, hoagie)\n  14. [OK] move(hoagie, bathroom-past, workshop-past, past)\n  15. [FAIL] carve-code(hoagie, paper, stone) -> PRECONDITION_FAILED: has(hoagie, paper) is FALSE -...\n  16. [OK] move(hoagie, workshop-past, bathroom-past, past)\n  17. [FAIL] send-via-chronojohn(laverne, hoagie, paper, bathroom-future, bathroom-past) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  18. [OK] switch-character(hoagie, laverne)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_83fec9d168ac4cb6b9c88424",
+          "type": "function",
+          "function": {
+            "name": "send-via-chronojohn",
+            "arguments": "{\"sender\": \"laverne\", \"receiver\": \"hoagie\", \"item\": \"paper\", \"loc-s\": \"bathroom-future\", \"loc-r\": \"bathroom-past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_83fec9d168ac4cb6b9c88424",
+      "content": "FAILED: PRECONDITION_FAILED: has(laverne, paper) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: send-via-chronojohn(laverne, hoagie, paper, bathroom-future, bathroom-past)\nError: PRECONDITION_FAILED: has(laverne, paper) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_1a46997115eb4cadb7c41e21",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"laverne\", \"to\": \"hoagie\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1a46997115eb4cadb7c41e21",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie stone\n  in paper library-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (20 so far):\n  11. [OK] switch-character(hoagie, laverne)\n  12. [OK] send-via-chronojohn(laverne, hoagie, stone, bathroom-future, bathroom-past)\n  13. [OK] switch-character(laverne, hoagie)\n  14. [OK] move(hoagie, bathroom-past, workshop-past, past)\n  15. [FAIL] carve-code(hoagie, paper, stone) -> PRECONDITION_FAILED: has(hoagie, paper) is FALSE -...\n  16. [OK] move(hoagie, workshop-past, bathroom-past, past)\n  17. [FAIL] send-via-chronojohn(laverne, hoagie, paper, bathroom-future, bathroom-past) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  18. [OK] switch-character(hoagie, laverne)\n  19. [FAIL] send-via-chronojohn(laverne, hoagie, paper, bathroom-future, bathroom-past) -> PRECONDITION_FAILED: has(laverne, paper) is FALSE ...\n  20. [OK] switch-character(laverne, hoagie)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_5c531f3a54b14452986e422c",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"bathroom-past\", \"to\": \"bathroom-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5c531f3a54b14452986e422c",
+      "content": "FAILED: PRECONDITION_FAILED: char-in-epoch(hoagie, present) is FALSE"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: move(hoagie, bathroom-past, bathroom-present, present)\nError: PRECONDITION_FAILED: char-in-epoch(hoagie, present) is FALSE\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_6eacd534a6de4d04a5ee3a7c",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"hoagie\", \"to\": \"bernard\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_6eacd534a6de4d04a5ee3a7c",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie stone\n  in paper library-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (22 so far):\n  13. [OK] switch-character(laverne, hoagie)\n  14. [OK] move(hoagie, bathroom-past, workshop-past, past)\n  15. [FAIL] carve-code(hoagie, paper, stone) -> PRECONDITION_FAILED: has(hoagie, paper) is FALSE -...\n  16. [OK] move(hoagie, workshop-past, bathroom-past, past)\n  17. [FAIL] send-via-chronojohn(laverne, hoagie, paper, bathroom-future, bathroom-past) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  18. [OK] switch-character(hoagie, laverne)\n  19. [FAIL] send-via-chronojohn(laverne, hoagie, paper, bathroom-future, bathroom-past) -> PRECONDITION_FAILED: has(laverne, paper) is FALSE ...\n  20. [OK] switch-character(laverne, hoagie)\n  21. [FAIL] move(hoagie, bathroom-past, bathroom-present, present) -> PRECONDITION_FAILED: char-in-epoch(hoagie, present...\n  22. [OK] switch-character(hoagie, bernard)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_b96571c8757e4ac29d5f1b53",
+          "type": "function",
+          "function": {
+            "name": "pick-up",
+            "arguments": "{\"char\": \"bernard\", \"item\": \"paper\", \"loc\": \"library-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_b96571c8757e4ac29d5f1b53",
+      "content": "FAILED: PRECONDITION_FAILED: at(bernard, library-present) is FALSE -> Execute spatial transition: move"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: pick-up(bernard, paper, library-present, present)\nError: PRECONDITION_FAILED: at(bernard, library-present) is FALSE -> Execute spatial transition: move\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_dbf55f09aa6f4049b2caf844",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"bernard\", \"from\": \"bathroom-present\", \"to\": \"library-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_dbf55f09aa6f4049b2caf844",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard library-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie stone\n  in paper library-present\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch library-present present\n  loc-in-epoch monument-future future\n  loc-in-epoch workshop-past past\n\nOTHER:\n  code-on-paper paper\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-paper paper\n  is-stone stone\n\nGOAL:\nstone-readable future\n\nACTIONS TAKEN (24 so far):\n  15. [FAIL] carve-code(hoagie, paper, stone) -> PRECONDITION_FAILED: has(hoagie, paper) is FALSE -...\n  16. [OK] move(hoagie, workshop-past, bathroom-past, past)\n  17. [FAIL] send-via-chronojohn(laverne, hoagie, paper, bathroom-future, bathroom-past) -> PRECONDITION_FAILED: active(laverne) is FALSE -> S...\n  18. [OK] switch-character(hoagie, laverne)\n  19. [FAIL] send-via-chronojohn(laverne, hoagie, paper, bathroom-future, bathroom-past) -> PRECONDITION_FAILED: has(laverne, paper) is FALSE ...\n  20. [OK] switch-character(laverne, hoagie)\n  21. [FAIL] move(hoagie, bathroom-past, bathroom-present, present) -> PRECONDITION_FAILED: char-in-epoch(hoagie, present...\n  22. [OK] switch-character(hoagie, bernard)\n  23. [FAIL] pick-up(bernard, paper, library-present, present) -> PRECONDITION_FAILED: at(bernard, library-present) ...\n  24. [OK] move(bernard, bathroom-present, library-present, present)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_d234267b88ce462a92ca1b94",
+          "type": "function",
+          "function": {
+            "name": "pick-up",
+            "arguments": "{\"char\": \"bernard\", \"item\": \"paper\", \"loc\": \"library-present\", \"ep\": \"present\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_d234267b88ce462a92ca1b94",
+      "content": "OK. Action executed successfully."
+    }
+  ]
+}

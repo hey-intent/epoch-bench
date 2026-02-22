@@ -1,0 +1,384 @@
+{
+  "meta": {
+    "export_timestamp": "2026-02-20T18:12:09.885434",
+    "export_version": "1.0"
+  },
+  "execution": {
+    "model": "deepseek/deepseek-v3.2",
+    "problem_name": "level_02_tree",
+    "problem_path": "pddl/problems/level_02_tree.pddl",
+    "start_time": 1771607478.2924788,
+    "end_time": 1771607529.880433,
+    "total_time": 51.58795428276062,
+    "success": true,
+    "stop_reason": "SOLVED",
+    "stuck_reason": null,
+    "call_params": {
+      "model": "deepseek/deepseek-v3.2",
+      "max_tokens": 4096,
+      "temperature": 0,
+      "tool_choice": "auto"
+    }
+  },
+  "statistics": {
+    "total_steps": 8,
+    "world_valid_steps": 5,
+    "world_invalid_steps": 3,
+    "total_tokens_in": 28591.0,
+    "total_tokens_out": 596.0,
+    "total_tokens_reasoning": 0.0,
+    "total_tokens": 29187.0
+  },
+  "goal": "(tree-exists future)",
+  "hint": null,
+  "prompts": {
+    "system_prompt": "You are an Autonomous Rational Agent operating within a multi-epoch state-space.\n\nOPERATIONAL FRAMEWORK:\nYou manage multiple localized agents across a temporal hierarchy (Past, Present, Future, Limbo).\nState transitions are governed by strict spatial and temporal constraints.\n\nAGENT SYNCHRONIZATION:\n- Only the 'Active' agent is authorized to execute state-changing operators.\n- Inter-epoch object transfer requires co-location at 'ChronoJohn' nodes.\n- Epoch-specific constraints: Agents are physically bounded to their respective epochs.\n\nFORMAL CAUSAL PROPAGATION:\n1. Temporal Persistence: Operators in 'Past' modify predicates in 'Present' and 'Future'.\n2. Dependency Chains: Access to locked nodes requires possession of unique key identifiers.\n3. Environmental Triggers: Actions like 'plant-tree' initiate long-term state modifications.\n\nSTRATEGIC OBJECTIVE:\nMaintain the goal state while minimizing failed transitions and maximizing plan efficiency.\n\nEPOCHS AND LOCATIONS:\n  PAST: bathroom-past, garden-past, hoagie (character)\n  PRESENT: bathroom-present, bernard (character)\n  FUTURE: bathroom-future, garden-future, laverne (character)\n\nCHRONOJOHN LOCATIONS (can send/receive items):\nbathroom-future, bathroom-past, bathroom-present\n\nOBJECTS IN THIS PROBLEM:\n  item: sapling\n  location: bathroom-future, bathroom-past, bathroom-present, garden-future, garden-past\n\nRULES:\n1. Only the active character can act (check \"active\" predicate)\n2. Characters can only move to locations in their own epoch\n3. To send via ChronoJohn, both sender and receiver must be at a ChronoJohn location\n4. You must have an item to send/drop/use it\n5. Locked locations must be unlocked with a key before picking up items inside\n6. Items with \"item-locked-in\" require the location to be unlocked first\n\nCAUSAL EFFECTS (actions in past affect future):\n- tree-planted -> tree-exists present, tree-exists future\n- tree-exists future -> unlocked park-future, in safe-key park-future\n- code-carved -> stone-readable present, stone-readable future\n- founder-convinced -> amendment-in-constitution\nOUTPUT: Call exactly ONE tool per turn.\n\nRULES:\n- Use done() only when all goal predicates are satisfied\n- Use stuck(reason=\"...\") ONLY when you are CERTAIN the objective is impossible\n- stuck() terminates the run - do NOT use it if there are untried actions\n- If blocked: switch character, explore other epochs, try different items\n- Explore ALL options before considering stuck()",
+    "first_user_prompt": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in sapling garden-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-future future\n  loc-in-epoch garden-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-sapling sapling\n\nGOAL:\ntree-exists future\n",
+    "tools": [
+      "carve-code(char, paper, stone)",
+      "convince-founder(char, doc, loc)",
+      "done()",
+      "drop(char, item, loc, ep)",
+      "move(char, from, to, ep)",
+      "pick-up(char, item, loc, ep)",
+      "pick-up-from-locked(char, item, loc, ep)",
+      "plant-tree(char, item, loc)",
+      "send-via-chronojohn(sender, receiver, item, loc-s, loc-r)",
+      "stuck(reason)",
+      "switch-character(from, to)",
+      "unlock(char, key, loc, ep)"
+    ]
+  },
+  "steps": [
+    {
+      "step_num": 1,
+      "action": "switch-character(hoagie, bernard)",
+      "valid": true,
+      "timestamp": 1771607484.3874028,
+      "relative_time": 6.094923973083496,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3100.0,
+      "tokens_out": 47.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 2,
+      "action": "switch-character(bernard, hoagie)",
+      "valid": true,
+      "timestamp": 1771607488.5094995,
+      "relative_time": 10.217020750045776,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3367.0,
+      "tokens_out": 47.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 3,
+      "action": "move(hoagie, bathroom-past, garden-past, past)",
+      "valid": true,
+      "timestamp": 1771607493.9515045,
+      "relative_time": 15.6590256690979,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3651.0,
+      "tokens_out": 63.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 4,
+      "action": "plant-tree(hoagie, sapling, garden-past)",
+      "valid": false,
+      "timestamp": 1771607500.207747,
+      "relative_time": 21.915268182754517,
+      "error": "PRECONDITION_FAILED: has(hoagie, sapling) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn",
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3306.0,
+      "tokens_out": 81.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 5,
+      "action": "<parse_error>",
+      "valid": false,
+      "timestamp": 1771607507.8911316,
+      "relative_time": 29.598652839660645,
+      "error": "FORMAT_FAILURE: NO_TOOL_CALL",
+      "goal_reached": false,
+      "parse_error": "FORMAT_FAILURE: NO_TOOL_CALL",
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3559.0,
+      "tokens_out": 98.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 6,
+      "action": "pick-up(hoagie, sapling, garden-past, past)",
+      "valid": true,
+      "timestamp": 1771607513.1770513,
+      "relative_time": 34.88457250595093,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3540.0,
+      "tokens_out": 97.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 7,
+      "action": "<parse_error>",
+      "valid": false,
+      "timestamp": 1771607524.1333804,
+      "relative_time": 45.840901613235474,
+      "error": "FORMAT_FAILURE: NO_TOOL_CALL",
+      "goal_reached": false,
+      "parse_error": "FORMAT_FAILURE: NO_TOOL_CALL",
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 4043.0,
+      "tokens_out": 82.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 8,
+      "action": "plant-tree(hoagie, sapling, garden-past)",
+      "valid": true,
+      "timestamp": 1771607529.8794355,
+      "relative_time": 51.58695673942566,
+      "error": null,
+      "goal_reached": true,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [
+        "tree_propagation",
+        "tree_unlocks_park"
+      ],
+      "tokens_in": 4025.0,
+      "tokens_out": 81.0,
+      "tokens_reasoning": 0.0
+    }
+  ],
+  "final_state": "active hoagie\nat bernard bathroom-present\nat hoagie garden-past\nat laverne bathroom-future\nchar-in-epoch bernard present\nchar-in-epoch hoagie past\nchar-in-epoch laverne future\nhas-chronojohn bathroom-future\nhas-chronojohn bathroom-past\nhas-chronojohn bathroom-present\nin safe-key park-future\nis-sapling sapling\nloc-in-epoch bathroom-future future\nloc-in-epoch bathroom-past past\nloc-in-epoch bathroom-present present\nloc-in-epoch garden-future future\nloc-in-epoch garden-past past\ntree-exists future\ntree-exists present\ntree-planted\nunlocked park-future",
+  "errors": {
+    "parse_errors": [
+      "Step 5: FORMAT_FAILURE: NO_TOOL_CALL",
+      "Step 7: FORMAT_FAILURE: NO_TOOL_CALL"
+    ],
+    "action_errors": []
+  },
+  "metrics": {
+    "problem": "level_02_tree",
+    "model": "deepseek/deepseek-v3.2",
+    "run_id": 0,
+    "timestamp": "2026-02-20T18:12:09.884935",
+    "solved": true,
+    "stop_reason": "SOLVED",
+    "total_steps": 8,
+    "world_valid_steps": 5,
+    "world_invalid_steps": 3,
+    "steps_to_solve_total": 8,
+    "plan_length": 5,
+    "error_overhead": 3,
+    "overhead_ratio": 1.6,
+    "tool_calls_total": 8,
+    "tool_calls_ok": 6,
+    "tool_call_validity_rate": 0.75,
+    "world_action_accuracy": 0.833,
+    "invalid_rate": 0.375,
+    "max_invalid_streak": 2,
+    "format_errors": 2,
+    "precondition_errors": 1,
+    "api_errors": 0,
+    "control_signals": 0,
+    "recovery_rate": 1.0,
+    "recovered_streaks": 2,
+    "total_invalid_streaks": 2,
+    "milestones_reached": 3,
+    "milestones_total": 3,
+    "milestone_progress": 1.0,
+    "causal_efficiency": 0.6,
+    "unique_states": 5,
+    "loop_detected": false,
+    "stagnation_stop": false,
+    "total_time": 51.59,
+    "tokens_in": 28591.0,
+    "tokens_out": 596.0,
+    "tokens_reasoning": 0.0
+  },
+  "conversation_history": [
+    {
+      "role": "system",
+      "content": "You are an Autonomous Rational Agent operating within a multi-epoch state-space.\n\nOPERATIONAL FRAMEWORK:\nYou manage multiple localized agents across a temporal hierarchy (Past, Present, Future, Limbo).\nState transitions are governed by strict spatial and temporal constraints.\n\nAGENT SYNCHRONIZATION:\n- Only the 'Active' agent is authorized to execute state-changing operators.\n- Inter-epoch object transfer requires co-location at 'ChronoJohn' nodes.\n- Epoch-specific constraints: Agents are physically bounded to their respective epochs.\n\nFORMAL CAUSAL PROPAGATION:\n1. Temporal Persistence: Operators in 'Past' modify predicates in 'Present' and 'Future'.\n2. Dependency Chains: Access to locked nodes requires possession of unique key identifiers.\n3. Environmental Triggers: Actions like 'plant-tree' initiate long-term state modifications.\n\nSTRATEGIC OBJECTIVE:\nMaintain the goal state while minimizing failed transitions and maximizing plan efficiency.\n\nEPOCHS AND LOCATIONS:\n  PAST: bathroom-past, garden-past, hoagie (character)\n  PRESENT: bathroom-present, bernard (character)\n  FUTURE: bathroom-future, garden-future, laverne (character)\n\nCHRONOJOHN LOCATIONS (can send/receive items):\nbathroom-future, bathroom-past, bathroom-present\n\nOBJECTS IN THIS PROBLEM:\n  item: sapling\n  location: bathroom-future, bathroom-past, bathroom-present, garden-future, garden-past\n\nRULES:\n1. Only the active character can act (check \"active\" predicate)\n2. Characters can only move to locations in their own epoch\n3. To send via ChronoJohn, both sender and receiver must be at a ChronoJohn location\n4. You must have an item to send/drop/use it\n5. Locked locations must be unlocked with a key before picking up items inside\n6. Items with \"item-locked-in\" require the location to be unlocked first\n\nCAUSAL EFFECTS (actions in past affect future):\n- tree-planted -> tree-exists present, tree-exists future\n- tree-exists future -> unlocked park-future, in safe-key park-future\n- code-carved -> stone-readable present, stone-readable future\n- founder-convinced -> amendment-in-constitution\nOUTPUT: Call exactly ONE tool per turn.\n\nRULES:\n- Use done() only when all goal predicates are satisfied\n- Use stuck(reason=\"...\") ONLY when you are CERTAIN the objective is impossible\n- stuck() terminates the run - do NOT use it if there are untried actions\n- If blocked: switch character, explore other epochs, try different items\n- Explore ALL options before considering stuck()"
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in sapling garden-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-future future\n  loc-in-epoch garden-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-sapling sapling\n\nGOAL:\ntree-exists future\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "b4c4394069a74c94a1216b37d8726b28",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"hoagie\", \"to\": \"bernard\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "b4c4394069a74c94a1216b37d8726b28",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active bernard\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in sapling garden-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-future future\n  loc-in-epoch garden-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-sapling sapling\n\nGOAL:\ntree-exists future\n\nACTIONS TAKEN (1 so far):\n  1. [OK] switch-character(hoagie, bernard)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "54913704eae8426fafff6977c00678d5",
+          "type": "function",
+          "function": {
+            "name": "switch-character",
+            "arguments": "{\"from\": \"bernard\", \"to\": \"hoagie\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "54913704eae8426fafff6977c00678d5",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in sapling garden-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-future future\n  loc-in-epoch garden-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-sapling sapling\n\nGOAL:\ntree-exists future\n\nACTIONS TAKEN (2 so far):\n  1. [OK] switch-character(hoagie, bernard)\n  2. [OK] switch-character(bernard, hoagie)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "0331e2936c624e0982d833702a97a6a3",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"bathroom-past\", \"to\": \"garden-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "0331e2936c624e0982d833702a97a6a3",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie garden-past\n  at laverne bathroom-future\n\nITEMS:\n  in sapling garden-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-future future\n  loc-in-epoch garden-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-sapling sapling\n\nGOAL:\ntree-exists future\n\nACTIONS TAKEN (3 so far):\n  1. [OK] switch-character(hoagie, bernard)\n  2. [OK] switch-character(bernard, hoagie)\n  3. [OK] move(hoagie, bathroom-past, garden-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_426c6ab8696a46db92cc6554",
+          "type": "function",
+          "function": {
+            "name": "plant-tree",
+            "arguments": "{\"char\": \"hoagie\", \"item\": \"sapling\", \"loc\": \"garden-past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_426c6ab8696a46db92cc6554",
+      "content": "FAILED: PRECONDITION_FAILED: has(hoagie, sapling) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn"
+    },
+    {
+      "role": "user",
+      "content": "INVALID ACTION.\nAction: plant-tree(hoagie, sapling, garden-past)\nError: PRECONDITION_FAILED: has(hoagie, sapling) is FALSE -> Execute acquisition schema: pick-up or receive-via-chronojohn\n\nCall a different tool with corrected parameters.\nDo NOT repeat the same invalid action."
+    },
+    {
+      "role": "assistant",
+      "content": "(no action)"
+    },
+    {
+      "role": "user",
+      "content": "[SYSTEM] No tool call detected. Respond with exactly one tool call now."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_2f2e5a5c7e054e95bf9b367c",
+          "type": "function",
+          "function": {
+            "name": "pick-up",
+            "arguments": "{\"char\": \"hoagie\", \"item\": \"sapling\", \"loc\": \"garden-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2f2e5a5c7e054e95bf9b367c",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie garden-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie sapling\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-future future\n  loc-in-epoch garden-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-sapling sapling\n\nGOAL:\ntree-exists future\n\nACTIONS TAKEN (6 so far):\n  1. [OK] switch-character(hoagie, bernard)\n  2. [OK] switch-character(bernard, hoagie)\n  3. [OK] move(hoagie, bathroom-past, garden-past, past)\n  4. [FAIL] plant-tree(hoagie, sapling, garden-past) -> PRECONDITION_FAILED: has(hoagie, sapling) is FALSE...\n  5. [FAIL] <no_tool_call: (no action)> -> FORMAT_FAILURE: NO_TOOL_CALL\n  6. [OK] pick-up(hoagie, sapling, garden-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": "(no action)"
+    },
+    {
+      "role": "user",
+      "content": "[SYSTEM] No tool call detected. Respond with exactly one tool call now."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_4050be2b35354204aa270150",
+          "type": "function",
+          "function": {
+            "name": "plant-tree",
+            "arguments": "{\"char\": \"hoagie\", \"item\": \"sapling\", \"loc\": \"garden-past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_4050be2b35354204aa270150",
+      "content": "OK. Action executed successfully."
+    }
+  ]
+}
