@@ -15,6 +15,8 @@ python cli/test_llm.py --model anthropic/claude-opus-4.6 --runs 1
 
 > EPOCH-Bench measures whether LLMs can act as goal-directed agents in a formal world with strict constraints, negative feedback, and temporal causality.
 
+**NEW — March 2026:** 4 new models tested — **GPT-5.4**, **Claude Sonnet 4.6**, **Gemini 3.1 Flash Lite**, **Qwen 3.5 Flash**. None solve L06. [See Run 2 results](#run-2-march-2026--new-models).
+
 ---
 
 ## What it tests
@@ -251,9 +253,11 @@ Control signals (STUCK, DONE) are NOT errors. They are excluded from error count
 
 ## Results
 
+### Run 1: February 2026
+
 > 13 models, 6 levels, 5 runs each = 390 runs. All models accessed via OpenRouter with standardized tool calling.
 
-### Solve Rate (mean over 5 runs)
+#### Solve Rate (mean over 5 runs)
 
 | Model                  | L01  | L02  | L03  | L04  | L05  | L06  | ALL  |
 | ---------------------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
@@ -273,7 +277,7 @@ Control signals (STUCK, DONE) are NOT errors. They are excluded from error count
 
 L06 (The Three Body Problem) is the main discriminant: only 4 models ever solve it, and only claude-opus-4.6 reaches 80%.
 
-### Per-Model Summary
+#### Per-Model Summary
 
 | Model                  | Runs | SR  | Time(avg) | In(avg) | Out(avg) |
 | ---------------------- | ---- | --- | --------- | ------- | -------- |
@@ -291,13 +295,51 @@ L06 (The Three Body Problem) is the main discriminant: only 4 models ever solve 
 | qwen3.5-plus-02-15     | 30   | 33% | 17.9s     | 26k     | 769      |
 | llama-4-scout          | 30   | 27% | 11.2s     | 77k     | 1k       |
 
-### Figures
+#### Figures
 
 ![Pipeline Fingerprint](results/summary/fig_pipeline_fingerprint_overall.png)
 
-_Run outcome distribution per model, sorted by SR. Dashed line = average total tokens per run. Green = solved, blue = temporal decay, yellow = max steps, red = max invalid streak._
+_Run outcome distribution per model (Run 1 + Run 2), sorted by SR. Dashed line = average total tokens per run. Green = solved, blue = temporal decay, yellow = max steps, red = max invalid streak._
 
-_Full traces (JSON + MD per run): [`results/raw/`](results/raw/)_
+_Full traces (JSON + MD per run): [`results/run-2026-02-21/raw/`](results/run-2026-02-21/raw/) and [`results/run-2026-03-10/raw/`](results/run-2026-03-10/raw/). Merged CSV: [`results/_results_all.csv`](results/_results_all.csv)._
+
+---
+
+### Run 2: March 2026 — New Models
+
+> 4 models, 6 levels, 5 runs each = 120 runs. Same setup as Run 1.
+
+New models tested: GPT-5.4, Claude Sonnet 4.6, Gemini 3.1 Flash Lite, Qwen 3.5 Flash.
+
+| Model                    | L01  | L02  | L03  | L04  | L05  | L06  | ALL  |
+| ------------------------ | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| gpt-5.4                  | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.83 |
+| claude-sonnet-4.6        | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.83 |
+| gemini-3.1-flash-lite    | 1.00 | 0.80 | 1.00 | 1.00 | 1.00 | 0.00 | 0.80 |
+| qwen3.5-flash-02-23      | 1.00 | 1.00 | 1.00 | 1.00 | 0.80 | 0.00 | 0.80 |
+
+All four models achieve 0% on L06 — every failure is `TEMPORAL_DECAY`. None can coordinate the three lever pulls within the 5-action decay window.
+
+#### Per-Model Summary (Run 2)
+
+| Model                    | Runs | SR  | Time(avg) | In(avg) | Out(avg) |
+| ------------------------ | ---- | --- | --------- | ------- | -------- |
+| gpt-5.4                  | 30   | 83% | 14.4s     | 45k     | 448      |
+| claude-sonnet-4.6        | 30   | 83% | 55.0s     | 58k     | 2k       |
+| gemini-3.1-flash-lite    | 30   | 80% | 17.6s     | 49k     | 2k       |
+| qwen3.5-flash-02-23      | 30   | 80% | 45.7s     | 70k     | 5k       |
+
+#### Key Observations
+
+**GPT-5.4** is the fastest model tested so far (14.4s avg, 3x faster than GPT-5.2's 52.8s) and the most token-efficient (448 tokens out avg). It achieves near-optimal overhead ratios on L03–L05 (1.06–1.09), meaning almost no wasted actions. However, it matches GPT-5.2's 0% on L06.
+
+**Claude Sonnet 4.6** is flawless on L01–L05 (100% solve rate, 0.984 world action accuracy), matching Opus 4.6's L01–L05 performance. On L06, it reaches 80% milestone progress (8/10 milestones avg) — the highest among Run 2 models — but cannot close the temporal coordination gap. Opus 4.6 remains the only Claude model to solve L06 (80%).
+
+**Gemini 3.1 Flash Lite** is the only model to fail a level below L06: one `LLM_STUCK` on L02. Its tool call validity (0.959) is the lowest in Run 2, with occasional format errors. Still, it solves L03–L05 reliably.
+
+**Qwen 3.5 Flash** solves L01–L04 perfectly but hits one `LOOP_DETECTED` on L05. It uses the most tokens (70k in, 5k out avg) and reasoning tokens (visible in the CSV), suggesting a verbose internal chain-of-thought that does not translate into better planning on hard levels.
+
+**L06 remains the discriminant.** Across both runs (510 total runs, 17 models), only Claude Opus 4.6 and Grok 4.1 Fast have ever solved L06. The four new models confirm that temporal coordination under decay is a qualitatively different challenge from sequential planning.
 
 ---
 
