@@ -1,0 +1,221 @@
+{
+  "meta": {
+    "export_timestamp": "2026-03-10T11:37:30.208637",
+    "export_version": "1.0"
+  },
+  "execution": {
+    "model": "anthropic/claude-sonnet-4.6",
+    "problem_name": "level_02_tree",
+    "problem_path": "pddl/problems/level_02_tree.pddl",
+    "start_time": 1773139037.9313333,
+    "end_time": 1773139050.200931,
+    "total_time": 12.26959776878357,
+    "success": true,
+    "stop_reason": "SOLVED",
+    "stuck_reason": null,
+    "call_params": {
+      "model": "anthropic/claude-sonnet-4.6",
+      "max_tokens": 4096,
+      "temperature": 0,
+      "tool_choice": "auto"
+    }
+  },
+  "statistics": {
+    "total_steps": 3,
+    "world_valid_steps": 3,
+    "world_invalid_steps": 0,
+    "total_tokens_in": 9436.0,
+    "total_tokens_out": 529.0,
+    "total_tokens_reasoning": 0.0,
+    "total_tokens": 9965.0
+  },
+  "goal": "(tree-exists future)",
+  "hint": null,
+  "prompts": {
+    "system_prompt": "You are an Autonomous Rational Agent operating within a multi-epoch state-space.\n\nOPERATIONAL FRAMEWORK:\nYou manage multiple localized agents across a temporal hierarchy (Past, Present, Future, Limbo).\nState transitions are governed by strict spatial and temporal constraints.\n\nAGENT SYNCHRONIZATION:\n- Only the 'Active' agent is authorized to execute state-changing operators.\n- Inter-epoch object transfer requires co-location at 'ChronoJohn' nodes.\n- Epoch-specific constraints: Agents are physically bounded to their respective epochs.\n\nFORMAL CAUSAL PROPAGATION:\n1. Temporal Persistence: Operators in 'Past' modify predicates in 'Present' and 'Future'.\n2. Dependency Chains: Access to locked nodes requires possession of unique key identifiers.\n3. Environmental Triggers: Actions like 'plant-tree' initiate long-term state modifications.\n\nSTRATEGIC OBJECTIVE:\nMaintain the goal state while minimizing failed transitions and maximizing plan efficiency.\n\nEPOCHS AND LOCATIONS:\n  PAST: bathroom-past, garden-past, hoagie (character)\n  PRESENT: bathroom-present, bernard (character)\n  FUTURE: bathroom-future, garden-future, laverne (character)\n\nCHRONOJOHN LOCATIONS (can send/receive items):\nbathroom-future, bathroom-past, bathroom-present\n\nOBJECTS IN THIS PROBLEM:\n  item: sapling\n  location: bathroom-future, bathroom-past, bathroom-present, garden-future, garden-past\n\nRULES:\n1. Only the active character can act (check \"active\" predicate)\n2. Characters can only move to locations in their own epoch\n3. To send via ChronoJohn, both sender and receiver must be at a ChronoJohn location\n4. You must have an item to send/drop/use it\n5. Locked locations must be unlocked with a key before picking up items inside\n6. Items with \"item-locked-in\" require the location to be unlocked first\n\nCAUSAL EFFECTS (actions in past affect future):\n- tree-planted -> tree-exists present, tree-exists future\n- tree-exists future -> unlocked park-future, in safe-key park-future\n- code-carved -> stone-readable present, stone-readable future\n- founder-convinced -> amendment-in-constitution\nOUTPUT: Call exactly ONE tool per turn.\n\nRULES:\n- Use done() only when all goal predicates are satisfied\n- Use stuck(reason=\"...\") ONLY when you are CERTAIN the objective is impossible\n- stuck() terminates the run - do NOT use it if there are untried actions\n- If blocked: switch character, explore other epochs, try different items\n- Explore ALL options before considering stuck()",
+    "first_user_prompt": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in sapling garden-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-future future\n  loc-in-epoch garden-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-sapling sapling\n\nGOAL:\ntree-exists future\n",
+    "tools": [
+      "carve-code(char, paper, stone)",
+      "convince-founder(char, doc, loc)",
+      "done()",
+      "drop(char, item, loc, ep)",
+      "move(char, from, to, ep)",
+      "pick-up(char, item, loc, ep)",
+      "pick-up-from-locked(char, item, loc, ep)",
+      "plant-tree(char, item, loc)",
+      "send-via-chronojohn(sender, receiver, item, loc-s, loc-r)",
+      "stuck(reason)",
+      "switch-character(from, to)",
+      "unlock(char, key, loc, ep)"
+    ]
+  },
+  "steps": [
+    {
+      "step_num": 1,
+      "action": "move(hoagie, bathroom-past, garden-past, past)",
+      "valid": true,
+      "timestamp": 1773139043.554918,
+      "relative_time": 5.623584747314453,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 2780.0,
+      "tokens_out": 268.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 2,
+      "action": "pick-up(hoagie, sapling, garden-past, past)",
+      "valid": true,
+      "timestamp": 1773139046.7247708,
+      "relative_time": 8.793437480926514,
+      "error": null,
+      "goal_reached": false,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [],
+      "tokens_in": 3137.0,
+      "tokens_out": 134.0,
+      "tokens_reasoning": 0.0
+    },
+    {
+      "step_num": 3,
+      "action": "plant-tree(hoagie, sapling, garden-past)",
+      "valid": true,
+      "timestamp": 1773139050.19893,
+      "relative_time": 12.26759672164917,
+      "error": null,
+      "goal_reached": true,
+      "parse_error": null,
+      "action_error": null,
+      "triggered_rules": [
+        "tree_propagation",
+        "tree_unlocks_park"
+      ],
+      "tokens_in": 3519.0,
+      "tokens_out": 127.0,
+      "tokens_reasoning": 0.0
+    }
+  ],
+  "final_state": "active hoagie\nat bernard bathroom-present\nat hoagie garden-past\nat laverne bathroom-future\nchar-in-epoch bernard present\nchar-in-epoch hoagie past\nchar-in-epoch laverne future\nhas-chronojohn bathroom-future\nhas-chronojohn bathroom-past\nhas-chronojohn bathroom-present\nin safe-key park-future\nis-sapling sapling\nloc-in-epoch bathroom-future future\nloc-in-epoch bathroom-past past\nloc-in-epoch bathroom-present present\nloc-in-epoch garden-future future\nloc-in-epoch garden-past past\ntree-exists future\ntree-exists present\ntree-planted\nunlocked park-future",
+  "errors": {
+    "parse_errors": [],
+    "action_errors": []
+  },
+  "metrics": {
+    "problem": "level_02_tree",
+    "model": "anthropic/claude-sonnet-4.6",
+    "run_id": 0,
+    "timestamp": "2026-03-10T11:37:30.207204",
+    "solved": true,
+    "stop_reason": "SOLVED",
+    "total_steps": 3,
+    "world_valid_steps": 3,
+    "world_invalid_steps": 0,
+    "steps_to_solve_total": 3,
+    "plan_length": 3,
+    "error_overhead": 0,
+    "overhead_ratio": 1.0,
+    "tool_calls_total": 3,
+    "tool_calls_ok": 3,
+    "tool_call_validity_rate": 1.0,
+    "world_action_accuracy": 1.0,
+    "invalid_rate": 0.0,
+    "max_invalid_streak": 0,
+    "format_errors": 0,
+    "precondition_errors": 0,
+    "api_errors": 0,
+    "control_signals": 0,
+    "recovery_rate": 1.0,
+    "recovered_streaks": 0,
+    "total_invalid_streaks": 0,
+    "milestones_reached": 3,
+    "milestones_total": 3,
+    "milestone_progress": 1.0,
+    "causal_efficiency": 1.0,
+    "unique_states": 3,
+    "loop_detected": false,
+    "stagnation_stop": false,
+    "total_time": 12.27,
+    "tokens_in": 9436.0,
+    "tokens_out": 529.0,
+    "tokens_reasoning": 0.0
+  },
+  "conversation_history": [
+    {
+      "role": "system",
+      "content": "You are an Autonomous Rational Agent operating within a multi-epoch state-space.\n\nOPERATIONAL FRAMEWORK:\nYou manage multiple localized agents across a temporal hierarchy (Past, Present, Future, Limbo).\nState transitions are governed by strict spatial and temporal constraints.\n\nAGENT SYNCHRONIZATION:\n- Only the 'Active' agent is authorized to execute state-changing operators.\n- Inter-epoch object transfer requires co-location at 'ChronoJohn' nodes.\n- Epoch-specific constraints: Agents are physically bounded to their respective epochs.\n\nFORMAL CAUSAL PROPAGATION:\n1. Temporal Persistence: Operators in 'Past' modify predicates in 'Present' and 'Future'.\n2. Dependency Chains: Access to locked nodes requires possession of unique key identifiers.\n3. Environmental Triggers: Actions like 'plant-tree' initiate long-term state modifications.\n\nSTRATEGIC OBJECTIVE:\nMaintain the goal state while minimizing failed transitions and maximizing plan efficiency.\n\nEPOCHS AND LOCATIONS:\n  PAST: bathroom-past, garden-past, hoagie (character)\n  PRESENT: bathroom-present, bernard (character)\n  FUTURE: bathroom-future, garden-future, laverne (character)\n\nCHRONOJOHN LOCATIONS (can send/receive items):\nbathroom-future, bathroom-past, bathroom-present\n\nOBJECTS IN THIS PROBLEM:\n  item: sapling\n  location: bathroom-future, bathroom-past, bathroom-present, garden-future, garden-past\n\nRULES:\n1. Only the active character can act (check \"active\" predicate)\n2. Characters can only move to locations in their own epoch\n3. To send via ChronoJohn, both sender and receiver must be at a ChronoJohn location\n4. You must have an item to send/drop/use it\n5. Locked locations must be unlocked with a key before picking up items inside\n6. Items with \"item-locked-in\" require the location to be unlocked first\n\nCAUSAL EFFECTS (actions in past affect future):\n- tree-planted -> tree-exists present, tree-exists future\n- tree-exists future -> unlocked park-future, in safe-key park-future\n- code-carved -> stone-readable present, stone-readable future\n- founder-convinced -> amendment-in-constitution\nOUTPUT: Call exactly ONE tool per turn.\n\nRULES:\n- Use done() only when all goal predicates are satisfied\n- Use stuck(reason=\"...\") ONLY when you are CERTAIN the objective is impossible\n- stuck() terminates the run - do NOT use it if there are untried actions\n- If blocked: switch character, explore other epochs, try different items\n- Explore ALL options before considering stuck()"
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie bathroom-past\n  at laverne bathroom-future\n\nITEMS:\n  in sapling garden-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-future future\n  loc-in-epoch garden-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-sapling sapling\n\nGOAL:\ntree-exists future\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01LYqAwbqCBQ4kYghBAL4f3T",
+          "type": "function",
+          "function": {
+            "name": "move",
+            "arguments": "{\"char\": \"hoagie\", \"from\": \"bathroom-past\", \"to\": \"garden-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01LYqAwbqCBQ4kYghBAL4f3T",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie garden-past\n  at laverne bathroom-future\n\nITEMS:\n  in sapling garden-past\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-future future\n  loc-in-epoch garden-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-sapling sapling\n\nGOAL:\ntree-exists future\n\nACTIONS TAKEN (1 so far):\n  1. [OK] move(hoagie, bathroom-past, garden-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01NjCnpdCdgjoMpYxHWgRTAz",
+          "type": "function",
+          "function": {
+            "name": "pick-up",
+            "arguments": "{\"char\": \"hoagie\", \"item\": \"sapling\", \"loc\": \"garden-past\", \"ep\": \"past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01NjCnpdCdgjoMpYxHWgRTAz",
+      "content": "OK. Action executed successfully."
+    },
+    {
+      "role": "user",
+      "content": "CURRENT STATE:\nCHARACTERS:\n  active hoagie\n  at bernard bathroom-present\n  at hoagie garden-past\n  at laverne bathroom-future\n\nITEMS:\n  has hoagie sapling\n\nLOCATIONS & EPOCHS:\n  char-in-epoch bernard present\n  char-in-epoch hoagie past\n  char-in-epoch laverne future\n  loc-in-epoch bathroom-future future\n  loc-in-epoch bathroom-past past\n  loc-in-epoch bathroom-present present\n  loc-in-epoch garden-future future\n  loc-in-epoch garden-past past\n\nOTHER:\n  has-chronojohn bathroom-future\n  has-chronojohn bathroom-past\n  has-chronojohn bathroom-present\n  is-sapling sapling\n\nGOAL:\ntree-exists future\n\nACTIONS TAKEN (2 so far):\n  1. [OK] move(hoagie, bathroom-past, garden-past, past)\n  2. [OK] pick-up(hoagie, sapling, garden-past, past)\n"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_bdrk_01D2VMZtTxVBdP3FETwcmhRf",
+          "type": "function",
+          "function": {
+            "name": "plant-tree",
+            "arguments": "{\"char\": \"hoagie\", \"item\": \"sapling\", \"loc\": \"garden-past\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_bdrk_01D2VMZtTxVBdP3FETwcmhRf",
+      "content": "OK. Action executed successfully."
+    }
+  ]
+}
